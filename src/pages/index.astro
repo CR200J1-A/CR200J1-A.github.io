@@ -4,7 +4,7 @@ import { Image } from 'astro:assets'
 import { Quote } from 'astro-pure/advanced'
 import { PostPreview } from 'astro-pure/components/pages'
 import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
-import { Button, Card, Icon, Label } from 'astro-pure/user'
+import { Button, Card, Icon } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import ProjectCard from '@/components/home/ProjectCard.astro'
 import Section from '@/components/home/Section.astro'
@@ -31,38 +31,48 @@ if (!images[imagePath])
 
 <PageLayout meta={{ title: 'Home' }} highlightColor='#659EB9'>
   <main class='mx-auto flex w-full max-w-5xl flex-col gap-y-10'>
-    <section class='animate rounded-2xl border bg-card p-6 shadow-sm sm:p-8' id='content-header'>
-      <div class='flex flex-col gap-6 sm:flex-row sm:items-center'>
+    <section class='animate py-5 sm:py-8' id='content-header'>
+      <div class='flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8'>
         <Image
           src={images[imagePath]()}
           alt={config.logo.alt || 'Profile'}
-          class='h-28 w-28 shrink-0 rounded-full border p-1'
+          class='h-24 w-24 shrink-0 rounded-full object-cover sm:h-28 sm:w-28'
           loading='eager'
           fetchpriority='high'
         />
         <div class='flex flex-col gap-y-3'>
-          <h1 class='text-3xl font-semibold'>{config.author}</h1>
-          <p class='text-muted-foreground'>School of Civil Aviation, Northwestern Polytechnical University</p>
-          <div class='flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground'>
+          <h1 class='text-3xl font-semibold tracking-tight sm:text-4xl'>{config.author}</h1>
+          <p class='max-w-2xl leading-relaxed text-muted-foreground'>School of Civil Aviation, Northwestern Polytechnical University</p>
+          <div class='flex flex-col gap-x-6 gap-y-2 text-sm text-muted-foreground sm:flex-row sm:flex-wrap'>
             <span>Xi'an, Shaanxi, China</span>
             <a class='hover:text-primary' href='mailto:yangjunyiyjy@mail.nwpu.edu.cn'>yangjunyiyjy@mail.nwpu.edu.cn</a>
           </div>
-          <div class='flex flex-wrap gap-3 pt-1'>
-          <Label
-            title='Source code'
-            as='a'
-            href='https://github.com/CR200J1-A/CR200J1-A.github.io'
-            target='_blank'
-          >
-            <Icon name='github' class='size-5' slot='icon' />
-          </Label>
+          <div class='flex flex-wrap gap-4 pt-1'>
+            <a
+              class='inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary'
+              href='https://github.com/CR200J1-A'
+              target='_blank'
+              rel='noreferrer'
+            >
+              <Icon name='github' class='size-4' />
+              GitHub
+            </a>
           </div>
         </div>
       </div>
-      <div class='mt-7 grid gap-5 border-t pt-6 sm:grid-cols-3'>
-        <SkillLayout title='Languages' skills={languages} />
-        <SkillLayout title='Focus' skills={focus} />
-        <SkillLayout title='Interests' skills={interests} />
+      <div class='mt-8 grid gap-y-6 border-t pt-6 sm:grid-cols-3 sm:gap-x-8'>
+        <section class='flex flex-col gap-2.5'>
+          <h2 class='text-sm font-semibold tracking-wide text-foreground'>Languages</h2>
+          <p class='text-sm leading-relaxed text-muted-foreground'>{languages.join(' · ')}</p>
+        </section>
+        <section class='flex flex-col gap-2.5'>
+          <h2 class='text-sm font-semibold tracking-wide text-foreground'>Focus</h2>
+          <p class='text-sm leading-relaxed text-muted-foreground'>{focus.join(' · ')}</p>
+        </section>
+        <section class='flex flex-col gap-2.5'>
+          <h2 class='text-sm font-semibold tracking-wide text-foreground'>Interests</h2>
+          <p class='text-sm leading-relaxed text-muted-foreground'>{interests.join(' · ')}</p>
+        </section>
       </div>
     </section>
 
