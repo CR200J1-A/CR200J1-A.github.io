@@ -79,15 +79,16 @@ if (!images[imagePath])
     </div>
 
     <div id='content' class='animate flex flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
-      <Section title='About'>
+      <Section title='About' class='home-about'>
         <p class='text-muted-foreground'>
-          Hi, I'm Junyi Yang, an undergraduate in the School of Civil Aviation at Northwestern
-          Polytechnical University (NWPU).
+          Hi, I'm Junyi Yang, an undergraduate in the <strong>School of Civil Aviation</strong> at
+          <strong>Northwestern Polytechnical University</strong> (NWPU).
         </p>
         <p class='text-muted-foreground'>
-          My current research focuses on Embodied AI, with a particular emphasis on 3D Scene
-          Understanding, Robot Manipulation and Interaction, and Imitation Learning. I am currently
-          supervised by Prof. Jianzhuang Zhao in the NPU-EAI group at NWPU.
+          My current research focuses on <strong>Embodied AI</strong>, with a particular emphasis on
+          <strong>3D Scene Understanding</strong>, <strong>Robot Manipulation and Interaction</strong>,
+          and <strong>Imitation Learning</strong>. I am currently supervised by
+          <strong>Prof. Jianzhuang Zhao</strong> in the <strong>NPU-EAI group</strong> at NWPU.
         </p>
         <p class='text-muted-foreground'>
           This site brings together my <strong>projects</strong>, <strong>paper notes</strong>,
@@ -206,6 +207,11 @@ if (!images[imagePath])
 </PageLayout>
 
 <style>
+  .home-about strong {
+    color: hsl(var(--primary));
+    font-weight: 600;
+  }
+
   .profile-card {
     overflow: hidden;
     margin-bottom: 2.25rem;

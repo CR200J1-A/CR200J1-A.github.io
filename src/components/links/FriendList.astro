@@ -1,7 +1,6 @@
 ---
-import { Image } from 'astro:assets'
-
 import config from '@/site-config'
+import { withBase } from '@/utils/site-url'
 
 interface AvatarCache {
   hash: string
@@ -35,9 +34,9 @@ interface Props {
 const { title, list: friendList, ...props } = Astro.props
 
 const getAvatarSrc = (friend: Friend) =>
-  (config.integ?.links?.cacheAvatar ?? false)
-    ? (friend.avatar_cache?.path ?? friend.avatar)
-    : friend.avatar
+  withBase(
+    config.integ?.links?.cacheAvatar ? (friend.avatar_cache?.path ?? friend.avatar) : friend.avatar
+  )
 ---
 
 {title && <h2 id={friendList.id_name}>{title}</h2>}
@@ -50,7 +49,7 @@ const getAvatarSrc = (friend: Friend) =>
             <div class='relative z-10 flex h-full items-center gap-3'>
               {/* avatar */}
               <div class='relative h-14 w-14 min-w-14 overflow-hidden rounded-full'>
-                <Image
+                <img
                   class='my-0 bg-card flex items-center justify-center'
                   src={getAvatarSrc(frd)}
                   height={80}
@@ -93,7 +92,7 @@ const getAvatarSrc = (friend: Friend) =>
               </div>
             </div>
             {/* avatar bg */}
-            <Image
+              <img
               class='absolute -start-2 top-0 z-0 my-0 h-full w-2/3 bg-white object-cover opacity-15'
               src={getAvatarSrc(frd)}
               height={80}
