@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro'
+import { withBase } from '@/utils/site-url'
 
 const robotsTxt = `
 User-agent: GPTBot
@@ -8,7 +9,7 @@ User-agent: Claude-Web
 User-agent: *
 Allow: /
 
-Sitemap: ${new URL('sitemap-index.xml', import.meta.env.SITE).href}
+Sitemap: ${new URL(withBase('/sitemap-index.xml'), import.meta.env.SITE).href}
 `.trim()
 
 export const GET: APIRoute = () =>

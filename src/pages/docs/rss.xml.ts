@@ -8,6 +8,7 @@ import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
 import { unified } from 'unified'
 import { visit } from 'unist-util-visit'
+import { withBase } from '@/utils/site-url'
 
 import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
 import config from 'virtual:config'
@@ -27,13 +28,13 @@ const renderContent = async (post: CollectionEntry<'docs'>, site: URL) => {
       const promises: Promise<void>[] = []
       visit(tree, 'image', (node) => {
         if (node.url.startsWith('/images')) {
-          node.url = `${site}${node.url.replace('/', '')}`
+          node.url = new URL(withBase(node.url), site).href
         } else {
           const imagePathPrefix = `/src/content/docs/${post.id}/${node.url.replace('./', '')}`
           const promise = imagesGlob[imagePathPrefix]?.().then(async (res) => {
             const imagePath = res?.default
             if (imagePath) {
-              node.url = `${site}${(await getImage({ src: imagePath })).src.replace('/', '')}`
+              node.url = new URL((await getImage({ src: imagePath })).src, site).href
             }
           })
           if (promise) promises.push(promise)
@@ -61,15 +62,15 @@ const GET = async (context: AstroGlobal) => {
     // Basic configs
     trailingSlash: false,
     xmlns: { h: 'http://www.w3.org/TR/html4/' },
-    stylesheet: '/scripts/pretty-feed-v3.xsl',
+    stylesheet: withBase('/scripts/pretty-feed-v3.xsl'),
 
     // Contents
     title: config.title,
     description: config.description,
-    site: import.meta.env.SITE,
+    site: new URL(withBase('/'), siteUrl).href,
     items: await Promise.all(
       allPostsByDate.map(async (post) => ({
-        link: `/docs/${post.id}`,
+        link: withBase(`/docs/${post.id}`),
         content: await renderContent(post, siteUrl),
         ...post.data
       }))

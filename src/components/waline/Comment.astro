@@ -22,6 +22,7 @@ const { class: className } = Astro.props
   import { init as walineInit } from '@waline/client'
   import type { WalineEmojiPresets } from '@waline/client'
   import config from 'virtual:config'
+  import { withBase } from '@/utils/site-url'
 
   const walineConfig = config.integ.waline
 
@@ -38,7 +39,7 @@ const { class: className } = Astro.props
         el: 'comment-component #waline',
         serverURL: walineConfig.server || '',
         emoji,
-        reaction: ['/icons/heart-item.svg'],
+        reaction: [withBase('/icons/heart-item.svg')],
         ...walineConfig.additionalConfigs,
       })
     }

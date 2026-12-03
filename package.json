@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "dev:check": "astro check --watch & astro dev",
     "build": "astro-pure check && astro check && astro build",
+    "build:pages": "bun preset/scripts/build-pages.mjs",
     "preview": "astro preview",
     "sync": "astro sync",
     "check": "astro check",

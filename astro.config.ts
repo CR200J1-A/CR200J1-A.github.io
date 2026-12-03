@@ -22,14 +22,14 @@ import {
 } from './src/plugins/shiki-official/transformers.ts'
 import config from './src/site.config.ts'
 
+const githubPagesBase = process.env.GITHUB_PAGES_BASE
+
 // https://astro.build/config
 export default defineConfig({
   // [Basic]
-  site: 'https://astro-pure.js.org',
-  // Deploy to a sub path
-  // https://astro-pure.js.org/docs/setup/deployment#platform-with-base-path
-  // base: '/astro-pure/',
-  trailingSlash: 'never',
+  site: githubPagesBase ? 'https://cr200j1-a.github.io' : 'https://astro-pure.js.org',
+  base: githubPagesBase ?? '/',
+  trailingSlash: githubPagesBase ? 'always' : 'never',
   // root: './my-project-directory',
   server: { host: true },
   // https://docs.astro.build/en/guides/prefetch/
@@ -40,8 +40,8 @@ export default defineConfig({
 
   // [Adapter]
   // https://docs.astro.build/en/guides/deploy/
-  adapter: vercel({ imageService: true }),
-  output: 'server',
+  adapter: githubPagesBase ? undefined : vercel({ imageService: true }),
+  output: githubPagesBase ? 'static' : 'server',
   // Local (standalone)
   // adapter: node({ mode: 'standalone' }),
   // output: 'server',

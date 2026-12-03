@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets'
+import { withBase } from '@/utils/site-url'
 
 import { prod } from 'astro-pure/server'
 import type { SiteMeta } from 'astro-pure/types'
@@ -11,7 +12,7 @@ const { articleDate, description, ogImage, title } = Astro.props
 
 const siteTitle = `${title} ${config.titleDelimiter} ${config.title}`
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
-const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.url).href
+const socialImageURL = new URL(withBase(ogImage ?? config.socialCard), Astro.url).href
 ---
 
 <meta charset='utf-8' />
@@ -84,7 +85,7 @@ const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.url)
   rel='alternate'
   type='application/rss+xml'
   title={config.title}
-  href={`${Astro.site}rss.xml`}
+  href={withBase('/rss.xml')}
 />
 
 <meta content={Astro.generator} name='generator' />
