@@ -12,7 +12,8 @@ import SkillLayout from '@/components/home/SkillLayout.astro'
 import config from '@/site-config'
 
 const languages = ['C++', 'Python']
-const focus = ['Robotics', 'Manipulation', '3D Scene Graph']
+const focus = ['3D Scene Understanding', 'Robot Manipulation and Interaction', 'Imitation Learning']
+const interests = ['Robotics', '3D Scene Graph', 'Embodied AI']
 
 const MAX_POSTS = 10
 const allPosts = await getBlogCollection()
@@ -29,53 +30,40 @@ if (!images[imagePath])
 ---
 
 <PageLayout meta={{ title: 'Home' }} highlightColor='#659EB9'>
-  <main class='flex w-full flex-col items-center'>
-    <section class='animate mb-10 flex flex-col items-center gap-y-7' id='content-header'>
-      <Image
-        src={images[imagePath]()}
-        alt={config.logo.alt || 'Profile'}
-        class='h-28 w-auto rounded-full border p-1'
-        loading='eager'
-        fetchpriority='high'
-      />
-
-      <div class='flex flex-col items-center gap-y-4'>
-        <h1 class='text-3xl font-medium'>{config.author}</h1>
-        <div class='flex flex-wrap justify-center gap-x-7 gap-y-3'>
-          <Label title="School of Civil Aviation, Northwestern Polytechnical University">
-            <Icon name='location' class='size-5' slot='icon' />
-          </Label>
-          <Label title="Xi'an Shaanxi China">
-            <Icon name='location' class='size-5' slot='icon' />
-          </Label>
-          <Label title='yangjunyiyjy@mail.nwpu.edu.cn' as='a' href='mailto:yangjunyiyjy@mail.nwpu.edu.cn'>
-            <Icon name='mail' class='size-5' slot='icon' />
-          </Label>
+  <main class='mx-auto flex w-full max-w-5xl flex-col gap-y-10'>
+    <section class='animate rounded-2xl border bg-card p-6 shadow-sm sm:p-8' id='content-header'>
+      <div class='flex flex-col gap-6 sm:flex-row sm:items-center'>
+        <Image
+          src={images[imagePath]()}
+          alt={config.logo.alt || 'Profile'}
+          class='h-28 w-28 shrink-0 rounded-full border p-1'
+          loading='eager'
+          fetchpriority='high'
+        />
+        <div class='flex flex-col gap-y-3'>
+          <h1 class='text-3xl font-semibold'>{config.author}</h1>
+          <p class='text-muted-foreground'>School of Civil Aviation, Northwestern Polytechnical University</p>
+          <div class='flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground'>
+            <span>Xi'an, Shaanxi, China</span>
+            <a class='hover:text-primary' href='mailto:yangjunyiyjy@mail.nwpu.edu.cn'>yangjunyiyjy@mail.nwpu.edu.cn</a>
+          </div>
+          <div class='flex flex-wrap gap-3 pt-1'>
           <Label
             title='Source code'
             as='a'
-            href='https://github.com/cworld1/astro-theme-pure'
+            href='https://github.com/CR200J1-A/CR200J1-A.github.io'
             target='_blank'
           >
             <Icon name='github' class='size-5' slot='icon' />
           </Label>
+          </div>
         </div>
       </div>
-
-      {/* Get template */}
-      <a
-        href='https://github.com/cworld1/astro-theme-pure'
-        target='_blank'
-        class='flex flex-row items-center gap-x-3 rounded-full border bg-background px-4 py-2 text-sm shadow-sm transition-shadow hover:shadow-md'
-      >
-        <span class='relative flex items-center justify-center'>
-          <span
-            class='absolute size-2 animate-ping rounded-full border border-green-400 bg-green-400 opacity-75'
-          ></span>
-          <span class='size-2 rounded-full bg-green-400'></span>
-        </span>
-        <p class='font-medium text-muted-foreground'>Get Template</p>
-      </a>
+      <div class='mt-7 grid gap-5 border-t pt-6 sm:grid-cols-3'>
+        <SkillLayout title='Languages' skills={languages} />
+        <SkillLayout title='Focus' skills={focus} />
+        <SkillLayout title='Interests' skills={interests} />
+      </div>
     </section>
 
     <div id='content' class='animate flex flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
@@ -200,10 +188,6 @@ if (!images[imagePath])
         />
       </Section>
 
-      <Section title='Skills'>
-        <SkillLayout title='Languages' skills={languages} />
-        <SkillLayout title='Focus' skills={focus} />
-      </Section>
     </div>
     <Quote class='mt-12' />
   </main>
