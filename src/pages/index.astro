@@ -12,8 +12,8 @@ import SkillLayout from '@/components/home/SkillLayout.astro'
 import config from '@/site-config'
 
 const languages = ['C++', 'Python']
-const focus = ['3D Scene Understanding', 'Robot Manipulation and Interaction', 'Imitation Learning']
-const interests = ['Robotics', '3D Scene Graph', 'Embodied AI']
+const focus = ['Embodied AI', '3D Scene Understanding', 'Robot Manipulation', 'Imitation Learning']
+const interests = ['Robotics', '3D Scene Graph']
 
 const MAX_POSTS = 10
 const allPosts = await getBlogCollection()
@@ -30,26 +30,28 @@ if (!images[imagePath])
 ---
 
 <PageLayout meta={{ title: 'Home' }} highlightColor='#659EB9'>
-  <main class='mx-auto flex w-full max-w-5xl flex-col gap-y-10'>
-    <section class='animate py-5 sm:py-8' id='content-header'>
-      <div class='flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8'>
+  <main class='flex w-full flex-col items-center'>
+    <div class='w-full md:w-4/5 lg:w-5/6'>
+    <section class='profile-card animate' id='content-header'>
+      <div class='profile-identity'>
         <Image
           src={images[imagePath]()}
           alt={config.logo.alt || 'Profile'}
-          class='h-24 w-24 shrink-0 rounded-full object-cover sm:h-28 sm:w-28'
+          class='profile-avatar'
           loading='eager'
           fetchpriority='high'
         />
-        <div class='flex flex-col gap-y-3'>
-          <h1 class='text-3xl font-semibold tracking-tight sm:text-4xl'>{config.author}</h1>
-          <p class='max-w-2xl leading-relaxed text-muted-foreground'>School of Civil Aviation, Northwestern Polytechnical University</p>
-          <div class='flex flex-col gap-x-6 gap-y-2 text-sm text-muted-foreground sm:flex-row sm:flex-wrap'>
-            <span>Xi'an, Shaanxi, China</span>
-            <a class='hover:text-primary' href='mailto:yangjunyiyjy@mail.nwpu.edu.cn'>yangjunyiyjy@mail.nwpu.edu.cn</a>
+        <div class='profile-copy'>
+          <h1 class='profile-name'>{config.author}</h1>
+          <p class='profile-headline'>School of Civil Aviation, Northwestern Polytechnical University</p>
+          <div class='profile-details'>
+            <p><span class='profile-detail-icon' aria-hidden='true'>⌖</span>Xi'an, Shaanxi, China</p>
+            <a href='mailto:yangjunyiyjy@mail.nwpu.edu.cn'><span class='profile-detail-icon' aria-hidden='true'>✉</span>yangjunyiyjy@mail.nwpu.edu.cn</a>
           </div>
-          <div class='flex flex-wrap gap-4 pt-1'>
+        </div>
+        <div class='profile-actions'>
             <a
-              class='inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary'
+              class='profile-github'
               href='https://github.com/CR200J1-A'
               target='_blank'
               rel='noreferrer'
@@ -57,24 +59,24 @@ if (!images[imagePath])
               <Icon name='github' class='size-4' />
               GitHub
             </a>
-          </div>
         </div>
       </div>
-      <div class='mt-8 grid gap-y-6 border-t pt-6 sm:grid-cols-3 sm:gap-x-8'>
-        <section class='flex flex-col gap-2.5'>
-          <h2 class='text-sm font-semibold tracking-wide text-foreground'>Languages</h2>
-          <p class='text-sm leading-relaxed text-muted-foreground'>{languages.join(' · ')}</p>
+      <div class='profile-skills'>
+        <section>
+          <h2>Languages</h2>
+          <div>{languages.map((skill) => <span>{skill}</span>)}</div>
         </section>
-        <section class='flex flex-col gap-2.5'>
-          <h2 class='text-sm font-semibold tracking-wide text-foreground'>Focus</h2>
-          <p class='text-sm leading-relaxed text-muted-foreground'>{focus.join(' · ')}</p>
+        <section>
+          <h2>Focus</h2>
+          <div>{focus.map((skill) => <span>{skill}</span>)}</div>
         </section>
-        <section class='flex flex-col gap-2.5'>
-          <h2 class='text-sm font-semibold tracking-wide text-foreground'>Interests</h2>
-          <p class='text-sm leading-relaxed text-muted-foreground'>{interests.join(' · ')}</p>
+        <section>
+          <h2>Interests</h2>
+          <div>{interests.map((skill) => <span>{skill}</span>)}</div>
         </section>
       </div>
     </section>
+    </div>
 
     <div id='content' class='animate flex flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
       <Section title='About'>
@@ -202,3 +204,103 @@ if (!images[imagePath])
     <Quote class='mt-12' />
   </main>
 </PageLayout>
+
+<style>
+  .profile-card {
+    overflow: hidden;
+    margin-bottom: 2.25rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 1rem;
+    background: hsl(var(--card) / 0.38);
+  }
+  .profile-identity {
+    display: grid;
+    grid-template-columns: 6.3rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.35rem 1.5rem;
+  }
+  .profile-avatar {
+    width: 6.3rem;
+    height: 6.3rem;
+    border: 0.2rem solid hsl(var(--background));
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px hsl(var(--border));
+  }
+  .profile-copy { min-width: 0; }
+  .profile-name {
+    margin: 0;
+    font-size: clamp(1.45rem, 3vw, 2.05rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+  .profile-headline {
+    margin: 0.4rem 0 0;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.95rem;
+  }
+  .profile-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin-top: 0.65rem;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.85rem;
+  }
+  .profile-details p, .profile-details a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0;
+  }
+  .profile-details a { color: inherit; text-decoration: none; }
+  .profile-detail-icon { color: hsl(var(--primary)); font-size: 1rem; }
+  .profile-github {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+  .profile-skills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem 1.5rem;
+    border-top: 1px solid hsl(var(--border));
+    padding: 0.85rem 1.5rem 1rem;
+  }
+  .profile-skills section {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.55rem;
+  }
+  .profile-skills h2 {
+    margin: 0;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .profile-skills section > div { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .profile-skills span {
+    border-radius: 0.4rem;
+    padding: 0.2rem 0.4rem;
+    background: hsl(var(--background) / 0.58);
+    color: hsl(var(--muted-foreground));
+    font-size: 0.78rem;
+  }
+  @media (max-width: 48rem) {
+    .profile-identity { grid-template-columns: 6rem minmax(0, 1fr); }
+    .profile-actions { grid-column: 1 / -1; }
+  }
+  @media (max-width: 34rem) {
+    .profile-identity { grid-template-columns: 1fr; gap: 1.2rem; padding: 1.25rem; }
+    .profile-avatar { width: 5.7rem; height: 5.7rem; }
+    .profile-skills { padding-right: 1.25rem; padding-left: 1.25rem; }
+  }
+</style>
