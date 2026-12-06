@@ -1,0 +1,99 @@
+import * as THREE from 'three';
+import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const byId = id => document.getElementById(id);
+const select = byId('scene');
+const status = byId('status');
+const networkElement = byId('network');
+const viewer = byId('viewer');
+const threshold = byId('threshold');
+const selected = byId('selected');
+let index = [], graph = null, network = null, selectedBox = null, points = null, sceneToken = 0, center = new THREE.Vector3(), distance = 3;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#f8faf8');
+const camera = new THREE.PerspectiveCamera(48, 1, 0.001, 1000);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+viewer.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.screenSpacePanning = true;
+const axes = new THREE.AxesHelper(.35);
+scene.add(axes);
+function resize() {
+  const { width, height } = viewer.getBoundingClientRect();
+  if (!width || !height) return;
+  renderer.setSize(width, height, false);
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(viewer);
+function animate() { requestAnimationFrame(animate); controls.update(); renderer.render(scene, camera); }
+animate(); resize();
+function resetView() {
+  controls.target.copy(center);
+  camera.position.copy(center).add(new THREE.Vector3(distance * .8, distance * .65, distance));
+  camera.near = Math.max(distance / 1000, .001);
+  camera.far = Math.max(distance * 100, 100);
+  camera.updateProjectionMatrix(); controls.update();
+  network?.fit({ animation: { duration: 350 } });
+}
+byId('reset').addEventListener('click', resetView);
+function setStatus(text, isError = false) { status.textContent = text; status.classList.toggle('error', isError); }
+function nodeFocus(id) {
+  const node = graph.nodes.find(n => n.id === id);
+  const box = graph.bounding_boxes.find(b => Number(b.id) === Number(id));
+  if (selectedBox) { scene.remove(selectedBox); selectedBox.geometry.dispose(); selectedBox.material.dispose(); selectedBox = null; }
+  selected.textContent = node ? `#${node.id} · ${node.name} — ${node.is_object ? '物体' : '部件'}` : '未找到节点';
+  if (!box?.vertices?.length) { selected.textContent += '（无对应包围盒）'; return; }
+  const bounds = new THREE.Box3().setFromPoints(box.vertices.map(v => new THREE.Vector3(...v)));
+  selectedBox = new THREE.Box3Helper(bounds, 0xe5a14e);
+  scene.add(selectedBox);
+  controls.target.copy(bounds.getCenter(new THREE.Vector3()));
+  controls.update();
+}
+function showNetwork() {
+  if (!graph || !window.vis) return;
+  const nodes = graph.nodes.map(n => ({id:n.id,label:`${n.id} · ${n.name}`,color:{background:n.is_object?'#e5f1e8':'#e7f1f4',border:n.is_object?'#50866d':'#7d9eae',highlight:{background:'#cde7d4',border:'#326a51'}},font:{color:'#263b32',size:12},shape:'box',margin:8,borderWidth:1}));
+  const edges = graph.edges.filter(e => e.confidence === null || e.confidence >= Number(threshold.value)).map(e => ({from:e.from,to:e.to,arrows:'to',title:e.confidence === null ? e.relation : `${e.relation} · ${e.confidence.toFixed(2)}`,color:{color:e.confidence === null?'#b5c6bb':'#d3a079',opacity:.8},dashes:e.confidence!==null,width:e.confidence===null?1:1.5}));
+  network?.destroy();
+  network = new window.vis.Network(networkElement,{nodes:new window.vis.DataSet(nodes),edges:new window.vis.DataSet(edges)},{interaction:{hover:true,navigationButtons:false},physics:{stabilization:{iterations:150},barnesHut:{gravitationalConstant:-4200,springLength:130}},edges:{smooth:{type:'dynamic'},arrows:{to:{scaleFactor:.55}}}});
+  network.on('click', event => { if (event.nodes.length) nodeFocus(Number(event.nodes[0])); });
+  return edges.length;
+}
+threshold.addEventListener('input', () => { byId('threshold-value').textContent=Number(threshold.value).toFixed(2); if(graph) showNetwork(); });
+async function loadScene(id) {
+  const token=++sceneToken, item=index.find(x=>x.id===id);
+  if(!item) return;
+  graph=null;selected.textContent='选择左侧节点以高亮对应三维包围盒';
+  if(selectedBox){scene.remove(selectedBox);selectedBox.geometry.dispose();selectedBox.material.dispose();selectedBox=null;}
+  setStatus('正在加载场景图与三维点云…');
+  try {
+    const base=`./data/${encodeURIComponent(id)}/`;
+    const [graphResponse,...cloudResponses]=await Promise.all([fetch(base+'graph.json'),...item.parts.map(p=>fetch(base+p))]);
+    if(!graphResponse.ok || cloudResponses.some(r=>!r.ok)) throw new Error('场景文件下载失败');
+    const [newGraph,...buffers]=await Promise.all([graphResponse.json(),...cloudResponses.map(r=>r.arrayBuffer())]);
+    if(token!==sceneToken)return;
+    const bytes=new Uint8Array(buffers.reduce((n,b)=>n+b.byteLength,0));let offset=0;
+    for(const b of buffers){bytes.set(new Uint8Array(b),offset);offset+=b.byteLength;}
+    const geometry=new PLYLoader().parse(bytes.buffer);
+    geometry.computeBoundingBox();
+    if(points){scene.remove(points);points.geometry.dispose();points.material.dispose();}
+    points=new THREE.Points(geometry,new THREE.PointsMaterial({size:.012,vertexColors:geometry.hasAttribute('color'),color:geometry.hasAttribute('color')?0xffffff:0x4d8c76,sizeAttenuation:true}));
+    scene.add(points);graph=newGraph;
+    const bounds=geometry.boundingBox;bounds.getCenter(center);distance=Math.max(bounds.getSize(new THREE.Vector3()).length()*.8,1);
+    const edgeCount=showNetwork();resetView();
+    setStatus(`${item.id} · ${graph.nodes.length} 个节点 · 当前显示 ${edgeCount} 条关系 · ${(geometry.attributes.position.count).toLocaleString()} 个点`);
+  } catch(error) {if(token===sceneToken){console.error(error);setStatus(`加载失败：${error.message}。请检查网络后刷新页面。`,true);}}
+}
+async function init(){
+ try{
+  const response=await fetch('./data/index.json');if(!response.ok)throw new Error('无法读取场景列表');index=await response.json();
+  if(!window.vis)throw new Error('图谱组件加载失败，请检查网络');
+  select.replaceChildren(...index.map((item,i)=>{const opt=document.createElement('option');opt.value=item.id;opt.textContent=`${String(i+1).padStart(2,'0')} / ${item.id}`;return opt;}));
+  select.disabled=false;select.addEventListener('change',()=>loadScene(select.value));await loadScene(index[0].id);
+ } catch(error){console.error(error);setStatus(`加载失败：${error.message}`,true);}
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();

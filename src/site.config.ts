@@ -51,6 +51,7 @@ export const theme: ThemeUserConfig = {
       { title: 'Blog', link: '/blog' },
       { title: 'Docs', link: '/docs' },
       { title: 'Projects', link: '/projects' },
+      { title: 'Scene Graphs', link: '/scene-graphs/' },
       { title: 'Links', link: '/links' },
       { title: 'About', link: '/about' }
     ]
