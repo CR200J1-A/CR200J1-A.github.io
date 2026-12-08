@@ -9,7 +9,8 @@ const networkElement = byId('network');
 const viewer = byId('viewer');
 const threshold = byId('threshold');
 const selected = byId('selected');
-let index = [], graph = null, network = null, selectedBox = null, points = null, sceneToken = 0, center = new THREE.Vector3(), distance = 3;
+const cloudModeSelect = byId('cloud-mode');
+let index = [], graph = null, network = null, selectedBox = null, points = null, referencePoints = null, currentSceneId = '', sceneToken = 0, center = new THREE.Vector3(), distance = 3;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#f8faf8');
 const camera = new THREE.PerspectiveCamera(48, 1, 0.001, 1000);
@@ -64,33 +65,54 @@ function showNetwork() {
   return edges.length;
 }
 threshold.addEventListener('input', () => { byId('threshold-value').textContent=Number(threshold.value).toFixed(2); if(graph) showNetwork(); });
+function joinArrayBuffers(buffers) {
+  const bytes=new Uint8Array(buffers.reduce((n,b)=>n+b.byteLength,0));let offset=0;
+  for(const b of buffers){bytes.set(new Uint8Array(b),offset);offset+=b.byteLength;}
+  return bytes.buffer;
+}
+function setCloudDisplay() {
+  const showReference=cloudModeSelect.value==='reference';
+  if(points)points.visible=!showReference;
+  if(referencePoints)referencePoints.visible=showReference;
+  const active=showReference?referencePoints:points;
+  if(active?.geometry.boundingBox){
+    active.geometry.boundingBox.getCenter(center);
+    distance=Math.max(active.geometry.boundingBox.getSize(new THREE.Vector3()).length()*.8,1);
+    resetView();
+    if(graph)setStatus(`${currentSceneId} · ${(active.geometry.attributes.position.count).toLocaleString()} 个点 · ${showReference?'全场景参考点云（数据集扫描）':'算法输出点云（物体/部件）'}`);
+  }
+}
+cloudModeSelect.addEventListener('change',setCloudDisplay);
 async function loadScene(id) {
   const token=++sceneToken, item=index.find(x=>x.id===id);
-  if(!item) return;
-  graph=null;selected.textContent='选择左侧节点以高亮对应三维包围盒';
+  if(!item)return;
+  graph=null;currentSceneId=item.id;selected.textContent='选择左侧节点以高亮对应三维包围盒';
   if(selectedBox){scene.remove(selectedBox);selectedBox.geometry.dispose();selectedBox.material.dispose();selectedBox=null;}
-  setStatus('正在加载场景图与三维点云…');
+  setStatus('正在加载场景图与两种点云…');
   try {
-    const base=`./data/${encodeURIComponent(id)}/`;
-    const [graphResponse,...cloudResponses]=await Promise.all([fetch(base+'graph.json'),...item.parts.map(p=>fetch(base+p))]);
-    if(!graphResponse.ok || cloudResponses.some(r=>!r.ok)) throw new Error('场景文件下载失败');
-    const [newGraph,...buffers]=await Promise.all([graphResponse.json(),...cloudResponses.map(r=>r.arrayBuffer())]);
+    const base=`./data/${encodeURIComponent(id)}/`, referenceParts=item.reference_parts||[];
+    if(!referenceParts.length)throw new Error('该场景缺少全场景参考点云');
+    const responses=await Promise.all([fetch(base+'graph.json'),...item.parts.map(p=>fetch(base+p)),...referenceParts.map(p=>fetch(base+p))]);
+    const graphResponse=responses[0],outputResponses=responses.slice(1,1+item.parts.length),referenceResponses=responses.slice(1+item.parts.length);
+    if(responses.some(r=>!r.ok))throw new Error('场景文件下载失败');
+    const [newGraph,...buffers]=await Promise.all([graphResponse.json(),...responses.slice(1).map(r=>r.arrayBuffer())]);
     if(token!==sceneToken)return;
-    const bytes=new Uint8Array(buffers.reduce((n,b)=>n+b.byteLength,0));let offset=0;
-    for(const b of buffers){bytes.set(new Uint8Array(b),offset);offset+=b.byteLength;}
-    const geometry=new PLYLoader().parse(bytes.buffer);
-    geometry.computeBoundingBox();
+    const outputBuffers=buffers.slice(0,item.parts.length),referenceBuffers=buffers.slice(item.parts.length);
+    const geometry=new PLYLoader().parse(joinArrayBuffers(outputBuffers)),referenceGeometry=new PLYLoader().parse(joinArrayBuffers(referenceBuffers));
+    geometry.computeBoundingBox();referenceGeometry.computeBoundingBox();
     if(points){scene.remove(points);points.geometry.dispose();points.material.dispose();}
+    if(referencePoints){scene.remove(referencePoints);referencePoints.geometry.dispose();referencePoints.material.dispose();}
     points=new THREE.Points(geometry,new THREE.PointsMaterial({size:.012,vertexColors:geometry.hasAttribute('color'),color:geometry.hasAttribute('color')?0xffffff:0x4d8c76,sizeAttenuation:true}));
-    scene.add(points);graph=newGraph;
-    const bounds=geometry.boundingBox;bounds.getCenter(center);distance=Math.max(bounds.getSize(new THREE.Vector3()).length()*.8,1);
-    const edgeCount=showNetwork();resetView();
-    setStatus(`${item.id} · ${graph.nodes.length} 个节点 · 当前显示 ${edgeCount} 条关系 · ${(geometry.attributes.position.count).toLocaleString()} 个点`);
-  } catch(error) {if(token===sceneToken){console.error(error);setStatus(`加载失败：${error.message}。请检查网络后刷新页面。`,true);}}
+    referencePoints=new THREE.Points(referenceGeometry,new THREE.PointsMaterial({size:.009,vertexColors:referenceGeometry.hasAttribute('color'),color:referenceGeometry.hasAttribute('color')?0xffffff:0x4d8c76,sizeAttenuation:true}));
+    scene.add(points,referencePoints);graph=newGraph;
+    setCloudDisplay();
+    const edgeCount=showNetwork();
+    setStatus(`${item.id} · ${graph.nodes.length} 个节点 · 当前显示 ${edgeCount} 条关系 · ${(points.geometry.attributes.position.count).toLocaleString()} 个算法输出点；可切换全场景扫描参考云`);
+  }catch(error){if(token===sceneToken){console.error(error);setStatus(`加载失败：${error.message}。请检查网络后刷新页面。`,true);}}
 }
 async function init(){
  try{
-  const response=await fetch('./data/index.json');if(!response.ok)throw new Error('无法读取场景列表');index=await response.json();
+  const response=await fetch('./data/index.json?v=20261208-cloud1');if(!response.ok)throw new Error('无法读取场景列表');index=await response.json();
   if(!window.vis)throw new Error('图谱组件加载失败，请检查网络');
   select.replaceChildren(...index.map((item,i)=>{const opt=document.createElement('option');opt.value=item.id;opt.textContent=`${String(i+1).padStart(2,'0')} / ${item.id}`;return opt;}));
   select.disabled=false;select.addEventListener('change',()=>loadScene(select.value));await loadScene(index[0].id);
@@ -100,7 +122,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 
 async function loadMetrics(){
  try{
-  const response=await fetch('./data/metrics.json?v=20261208-metrics1');if(!response.ok)throw new Error('无法读取指标文件');
+  const response=await fetch('./data/metrics.json?v=20261208-cloud1');if(!response.ok)throw new Error('无法读取指标文件');
   const data=await response.json(),e=data.evaluation,s=e.summary;
   const cardDefs=[["object_r3","物体召回 R@3"],["object_r10","物体召回 R@10"],["functional_r3","交互元素召回 R@3"],["functional_r10","交互元素召回 R@10"],["node_r3","整体节点召回 R@3"],["node_r10","整体节点召回 R@10"],["triplet_recall_r5","三元组召回 R@5"],["triplet_recall_r10","三元组召回 R@10"]];
   const cards=cardDefs.map(([key,label])=>[ (s[key].score*100).toFixed(1)+'%',label,s[key].correct+'/'+s[key].total ]);
