@@ -97,3 +97,14 @@ async function init(){
  } catch(error){console.error(error);setStatus(`加载失败：${error.message}`,true);}
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+
+async function loadMetrics(){
+ try{
+  const response=await fetch('./data/metrics.json');if(!response.ok)throw new Error('无法读取指标文件');
+  const data=await response.json(),s=data.summary;
+  const cards=[[s.scenes,'场景'],[s.nodes,'节点'],[s.functional_relations,'功能关系'],[s.weighted_mean_confidence.toFixed(3),'置信度加权均值']];
+  byId('metric-summary').replaceChildren(...cards.map(([value,label])=>{const card=document.createElement('div');card.className='metric-card';const strong=document.createElement('strong');strong.textContent=value;const span=document.createElement('span');span.textContent=label;card.append(strong,span);return card;}));
+  const body=byId('metric-rows');body.replaceChildren(...data.scenes.map(row=>{const tr=document.createElement('tr');[row.id,row.nodes,row.objects,row.parts,row.functional_relations,row.hierarchy_edges,row.mean_confidence.toFixed(3)].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});return tr;}));
+ }catch(error){byId('metric-rows').innerHTML='<tr><td colspan="7">指标加载失败，请刷新页面重试。</td></tr>';console.error(error);}
+}
+loadMetrics();

@@ -1,0 +1,150 @@
+{
+  "title": "FunGraph3D 14 场景输出统计",
+  "source": "逐场景 graph.json",
+  "summary": {
+    "scenes": 14,
+    "nodes": 1158,
+    "objects": 832,
+    "parts": 326,
+    "functional_relations": 1267,
+    "hierarchy_edges": 326,
+    "all_edges": 1593,
+    "avg_nodes": 82.7,
+    "avg_functional_relations": 90.5,
+    "weighted_mean_confidence": 0.4801
+  },
+  "scenes": [
+    {
+      "id": "0kitchen_video0",
+      "nodes": 115,
+      "objects": 79,
+      "parts": 36,
+      "functional_relations": 117,
+      "hierarchy_edges": 36,
+      "mean_confidence": 0.4717
+    },
+    {
+      "id": "1bathroom_video0",
+      "nodes": 92,
+      "objects": 77,
+      "parts": 15,
+      "functional_relations": 94,
+      "hierarchy_edges": 15,
+      "mean_confidence": 0.4417
+    },
+    {
+      "id": "2livingroom_video0",
+      "nodes": 69,
+      "objects": 58,
+      "parts": 11,
+      "functional_relations": 50,
+      "hierarchy_edges": 11,
+      "mean_confidence": 0.5375
+    },
+    {
+      "id": "3kitchen_video0",
+      "nodes": 84,
+      "objects": 54,
+      "parts": 30,
+      "functional_relations": 88,
+      "hierarchy_edges": 30,
+      "mean_confidence": 0.4645
+    },
+    {
+      "id": "4livingroom_video1",
+      "nodes": 69,
+      "objects": 42,
+      "parts": 27,
+      "functional_relations": 76,
+      "hierarchy_edges": 27,
+      "mean_confidence": 0.5156
+    },
+    {
+      "id": "5kitchen_video0",
+      "nodes": 86,
+      "objects": 43,
+      "parts": 43,
+      "functional_relations": 103,
+      "hierarchy_edges": 43,
+      "mean_confidence": 0.5431
+    },
+    {
+      "id": "6kitchen_video1",
+      "nodes": 71,
+      "objects": 47,
+      "parts": 24,
+      "functional_relations": 59,
+      "hierarchy_edges": 24,
+      "mean_confidence": 0.5638
+    },
+    {
+      "id": "7bedroom_video0",
+      "nodes": 32,
+      "objects": 28,
+      "parts": 4,
+      "functional_relations": 38,
+      "hierarchy_edges": 4,
+      "mean_confidence": 0.3676
+    },
+    {
+      "id": "8bathroom_video1",
+      "nodes": 70,
+      "objects": 52,
+      "parts": 18,
+      "functional_relations": 68,
+      "hierarchy_edges": 18,
+      "mean_confidence": 0.5683
+    },
+    {
+      "id": "9bedroom_video1",
+      "nodes": 71,
+      "objects": 55,
+      "parts": 16,
+      "functional_relations": 95,
+      "hierarchy_edges": 16,
+      "mean_confidence": 0.4501
+    },
+    {
+      "id": "10kitchen_video1",
+      "nodes": 62,
+      "objects": 45,
+      "parts": 17,
+      "functional_relations": 65,
+      "hierarchy_edges": 17,
+      "mean_confidence": 0.4496
+    },
+    {
+      "id": "11bedroom_video1",
+      "nodes": 90,
+      "objects": 75,
+      "parts": 15,
+      "functional_relations": 129,
+      "hierarchy_edges": 15,
+      "mean_confidence": 0.4357
+    },
+    {
+      "id": "12kitchen_video0",
+      "nodes": 131,
+      "objects": 94,
+      "parts": 37,
+      "functional_relations": 147,
+      "hierarchy_edges": 37,
+      "mean_confidence": 0.4041
+    },
+    {
+      "id": "13bathroom_video0",
+      "nodes": 116,
+      "objects": 83,
+      "parts": 33,
+      "functional_relations": 138,
+      "hierarchy_edges": 33,
+      "mean_confidence": 0.5452
+    }
+  ],
+  "caveats": [
+    "这些是生成结果的结构统计及模型输出置信度，不是准确率。",
+    "当前指标文件没有与这 14 个场景对齐的人工真值评测，因此不能据此报告 Recall@K、Precision、F1 或与论文表格做数值对比。",
+    "关系置信度是模型输出分数，未做校准；跨场景均值只作描述性参考。",
+    "每场景耗时、GPU 峰值显存、API 调用/费用记录尚未纳入本页指标。"
+  ]
+}
