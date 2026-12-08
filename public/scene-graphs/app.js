@@ -101,10 +101,20 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 async function loadMetrics(){
  try{
   const response=await fetch('./data/metrics.json');if(!response.ok)throw new Error('无法读取指标文件');
-  const data=await response.json(),s=data.summary;
-  const cards=[[s.scenes,'场景'],[s.nodes,'节点'],[s.functional_relations,'功能关系'],[s.weighted_mean_confidence.toFixed(3),'置信度加权均值']];
-  byId('metric-summary').replaceChildren(...cards.map(([value,label])=>{const card=document.createElement('div');card.className='metric-card';const strong=document.createElement('strong');strong.textContent=value;const span=document.createElement('span');span.textContent=label;card.append(strong,span);return card;}));
-  const body=byId('metric-rows');body.replaceChildren(...data.scenes.map(row=>{const tr=document.createElement('tr');[row.id,row.nodes,row.objects,row.parts,row.functional_relations,row.hierarchy_edges,row.mean_confidence.toFixed(3)].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});return tr;}));
- }catch(error){byId('metric-rows').innerHTML='<tr><td colspan="7">指标加载失败，请刷新页面重试。</td></tr>';console.error(error);}
+  const data=await response.json(),e=data.evaluation,s=e.summary;
+  const cardDefs=[["object_r3","物体召回 R@3"],["object_r10","物体召回 R@10"],["functional_r3","交互元素召回 R@3"],["functional_r10","交互元素召回 R@10"],["node_r3","整体节点召回 R@3"],["node_r10","整体节点召回 R@10"],["triplet_recall_r5","三元组召回 R@5"],["triplet_recall_r10","三元组召回 R@10"]];
+  const cards=cardDefs.map(([key,label])=>[ (s[key].score*100).toFixed(1)+'%',label,s[key].correct+'/'+s[key].total ]);
+  byId('metric-summary').replaceChildren(...cards.map(([value,label,count])=>{const card=document.createElement('div');card.className='metric-card';const strong=document.createElement('strong');strong.textContent=value;const span=document.createElement('span');span.textContent=label;const small=document.createElement('small');small.textContent=count;card.append(strong,span,small);return card;}));
+  const fmt=x=>(100*x[0]/x[1]).toFixed(1)+'% ('+x[0]+'/'+x[1]+')';
+  const nodeBody=byId('node-metric-rows');
+  nodeBody.replaceChildren(...e.scenes.map(row=>{const tr=document.createElement('tr');[row.id,fmt(row.o3),fmt(row.o10),fmt(row.f3),fmt(row.f10),fmt(row.n3),fmt(row.n10)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});return tr;}));
+  const f1=(r,p)=>2*(r[0]/r[1])*(p[0]/p[1])/((r[0]/r[1])+(p[0]/p[1]));
+  const tripBody=byId('triplet-metric-rows');
+  tripBody.replaceChildren(...e.scenes.map(row=>{const tr=document.createElement('tr');[row.id,fmt(row.r5),fmt(row.p5),(100*f1(row.r5,row.p5)).toFixed(1)+'%',fmt(row.r10),fmt(row.p10),(100*f1(row.r10,row.p10)).toFixed(1)+'%'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});return tr;}));
+  const ps={"object_r3":70.7,"object_r10":79.1,"functional_r3":44.4,"functional_r10":57.6,"node_r3":55.5,"node_r10":65.8,"triplet_r5":29.8,"triplet_r10":45};
+  const compare=[["物体 R@3","object_r3","object_r3"],["物体 R@10","object_r10","object_r10"],["交互元素 R@3","functional_r3","functional_r3"],["交互元素 R@10","functional_r10","functional_r10"],["整体节点 R@3","node_r3","node_r3"],["整体节点 R@10","node_r10","node_r10"],["三元组 Recall@5","triplet_recall_r5","triplet_r5"],["三元组 Recall@10","triplet_recall_r10","triplet_r10"]];
+  const paperBody=byId('paper-metric-rows');
+  paperBody.replaceChildren(...compare.map(([label,key,pk])=>{const tr=document.createElement('tr');[label,(s[key].score*100).toFixed(1)+'%',ps[pk].toFixed(1)+'%'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});return tr;}));
+ }catch(error){console.error(error);for(const id of ['node-metric-rows','triplet-metric-rows','paper-metric-rows'])byId(id).innerHTML='<tr><td colspan="7">评测指标加载失败，请刷新页面重试。</td></tr>';}
 }
 loadMetrics();
