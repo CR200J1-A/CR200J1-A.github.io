@@ -100,7 +100,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 
 async function loadMetrics(){
  try{
-  const response=await fetch('./data/metrics.json');if(!response.ok)throw new Error('无法读取指标文件');
+  const response=await fetch('./data/metrics.json?v=20261208-metrics1');if(!response.ok)throw new Error('无法读取指标文件');
   const data=await response.json(),e=data.evaluation,s=e.summary;
   const cardDefs=[["object_r3","物体召回 R@3"],["object_r10","物体召回 R@10"],["functional_r3","交互元素召回 R@3"],["functional_r10","交互元素召回 R@10"],["node_r3","整体节点召回 R@3"],["node_r10","整体节点召回 R@10"],["triplet_recall_r5","三元组召回 R@5"],["triplet_recall_r10","三元组召回 R@10"]];
   const cards=cardDefs.map(([key,label])=>[ (s[key].score*100).toFixed(1)+'%',label,s[key].correct+'/'+s[key].total ]);
