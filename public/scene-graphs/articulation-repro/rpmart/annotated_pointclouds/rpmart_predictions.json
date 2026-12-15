@@ -1,0 +1,452 @@
+[
+  {
+    "sample": "sample_00_0_without_chaos_xyzrgb_00",
+    "source_name": "/home/ubuntu/lxd_shared/jyi-articulation_repro/datasets/RealArt-6/without_table/microwave/0_without_chaos/xyzrgb_00.npz",
+    "pred_only_ply": "sample_00_0_without_chaos_xyzrgb_00_pred_only.ply",
+    "pred_and_gt_ply": "sample_00_0_without_chaos_xyzrgb_00_pred_and_gt.ply",
+    "joints": [
+      {
+        "joint_index": 0,
+        "pred_origin": [
+          1.1428907586177106,
+          0.16443235468472742,
+          -0.005797402333244113
+        ],
+        "pred_axis": [
+          -0.5614457696950085,
+          0.0065761779839748555,
+          0.8274874026682838
+        ],
+        "pred_affordance": [
+          1.0006247042394971,
+          -0.0717441559200296,
+          -0.11723750091885347
+        ],
+        "gt_origin": [
+          1.1865565776824951,
+          0.1813904345035553,
+          -0.021579507738351822
+        ],
+        "gt_axis": [
+          -0.5931978821754456,
+          0.12934119999408722,
+          0.7945987582206726
+        ],
+        "gt_affordance": [
+          0.9778814911842346,
+          -0.101875901222229,
+          -0.13125747442245483
+        ],
+        "rotation_error_deg": 7.511135430098277,
+        "translation_dist_error_cm": 4.9430305246459545,
+        "translation_line_error_cm": 3.1514142836690864,
+        "affordance_error_cm": 4.027077689932692
+      }
+    ]
+  },
+  {
+    "sample": "sample_01_0_without_chaos_xyzrgb_10",
+    "source_name": "/home/ubuntu/lxd_shared/jyi-articulation_repro/datasets/RealArt-6/without_table/microwave/0_without_chaos/xyzrgb_10.npz",
+    "pred_only_ply": "sample_01_0_without_chaos_xyzrgb_10_pred_only.ply",
+    "pred_and_gt_ply": "sample_01_0_without_chaos_xyzrgb_10_pred_and_gt.ply",
+    "joints": [
+      {
+        "joint_index": 0,
+        "pred_origin": [
+          0.8258591789482697,
+          0.14827405006241556,
+          0.030555229526607695
+        ],
+        "pred_axis": [
+          -0.7302306558666737,
+          -0.015845121865750933,
+          0.6830169261047542
+        ],
+        "pred_affordance": [
+          0.7948073049498081,
+          -0.1353111652855118,
+          -0.010214879813192242
+        ],
+        "gt_origin": [
+          0.7584225535392761,
+          0.15099377930164337,
+          -0.07414558529853821
+        ],
+        "gt_axis": [
+          -0.8167780041694641,
+          -0.041692811995744705,
+          0.575443685054779
+        ],
+        "gt_affordance": [
+          0.8309083580970764,
+          -0.20196981728076935,
+          0.0031687035225331783
+        ],
+        "rotation_error_deg": 8.054702991650833,
+        "translation_dist_error_cm": 12.45686798466497,
+        "translation_line_error_cm": 2.50683236777213,
+        "affordance_error_cm": 7.697910253485067
+      }
+    ]
+  },
+  {
+    "sample": "sample_02_0_without_chaos_xyzrgb_19",
+    "source_name": "/home/ubuntu/lxd_shared/jyi-articulation_repro/datasets/RealArt-6/without_table/microwave/0_without_chaos/xyzrgb_19.npz",
+    "pred_only_ply": "sample_02_0_without_chaos_xyzrgb_19_pred_only.ply",
+    "pred_and_gt_ply": "sample_02_0_without_chaos_xyzrgb_19_pred_and_gt.ply",
+    "joints": [
+      {
+        "joint_index": 0,
+        "pred_origin": [
+          0.746748286828224,
+          0.23211294360070836,
+          0.011853601591340574
+        ],
+        "pred_axis": [
+          -0.657164703146533,
+          0.008228568585972807,
+          0.7537020920744184
+        ],
+        "pred_affordance": [
+          0.6132420389851199,
+          -0.007124683745607898,
+          -0.11302000679052421
+        ],
+        "gt_origin": [
+          0.7923128604888916,
+          0.2528901696205139,
+          0.020942239090800285
+        ],
+        "gt_axis": [
+          -0.6468721628189087,
+          0.08470456302165985,
+          0.7578796744346619
+        ],
+        "gt_affordance": [
+          0.5923766493797302,
+          -0.023336026817560196,
+          -0.1188398227095604
+        ],
+        "rotation_error_deg": 4.428812434974535,
+        "translation_dist_error_cm": 5.089623586821594,
+        "translation_line_error_cm": 3.708976455844512,
+        "affordance_error_cm": 2.7056281801324897
+      }
+    ]
+  },
+  {
+    "sample": "sample_03_1_without_chaos_xyzrgb_10",
+    "source_name": "/home/ubuntu/lxd_shared/jyi-articulation_repro/datasets/RealArt-6/without_table/microwave/1_without_chaos/xyzrgb_10.npz",
+    "pred_only_ply": "sample_03_1_without_chaos_xyzrgb_10_pred_only.ply",
+    "pred_and_gt_ply": "sample_03_1_without_chaos_xyzrgb_10_pred_and_gt.ply",
+    "joints": [
+      {
+        "joint_index": 0,
+        "pred_origin": [
+          0.8276102301324135,
+          0.14648595427628855,
+          0.03131486311130427
+        ],
+        "pred_axis": [
+          -0.728977411589465,
+          -0.009085781841429247,
+          0.6844774517547336
+        ],
+        "pred_affordance": [
+          0.7644040239248351,
+          -0.13370944560795478,
+          -0.04019081053427083
+        ],
+        "gt_origin": [
+          0.7584225535392761,
+          0.15099377930164337,
+          -0.07414558529853821
+        ],
+        "gt_axis": [
+          -0.8167780041694641,
+          -0.041692811995744705,
+          0.575443685054779
+        ],
+        "gt_affordance": [
+          0.8022323846817017,
+          -0.21039195358753204,
+          -0.03814462572336197
+        ],
+        "rotation_error_deg": 8.242662733848917,
+        "translation_dist_error_cm": 12.62107810673115,
+        "translation_line_error_cm": 3.253612155656799,
+        "affordance_error_cm": 8.552998760592665
+      }
+    ]
+  },
+  {
+    "sample": "sample_04_2_without_chaos_xyzrgb_02",
+    "source_name": "/home/ubuntu/lxd_shared/jyi-articulation_repro/datasets/RealArt-6/without_table/microwave/2_without_chaos/xyzrgb_02.npz",
+    "pred_only_ply": "sample_04_2_without_chaos_xyzrgb_02_pred_only.ply",
+    "pred_and_gt_ply": "sample_04_2_without_chaos_xyzrgb_02_pred_and_gt.ply",
+    "joints": [
+      {
+        "joint_index": 0,
+        "pred_origin": [
+          1.0642975721825052,
+          0.2634957693947647,
+          0.07784211914113945
+        ],
+        "pred_axis": [
+          -0.6783036993962175,
+          0.006244368577704438,
+          0.7347551287649998
+        ],
+        "pred_affordance": [
+          0.9570959560825714,
+          0.017432884236409582,
+          -0.029798208310771023
+        ],
+        "gt_origin": [
+          1.093069314956665,
+          0.2871533930301666,
+          0.05716986954212189
+        ],
+        "gt_axis": [
+          -0.7078012228012085,
+          0.08569028228521347,
+          0.7011951208114624
+        ],
+        "gt_affordance": [
+          0.9299275279045105,
+          -0.011631119064986706,
+          -0.0709986686706543
+        ],
+        "rotation_error_deg": 5.2242305073641875,
+        "translation_dist_error_cm": 4.260091832133233,
+        "translation_line_error_cm": 1.786445436596227,
+        "affordance_error_cm": 5.727405792709591
+      }
+    ]
+  },
+  {
+    "sample": "sample_05_2_without_chaos_xyzrgb_13",
+    "source_name": "/home/ubuntu/lxd_shared/jyi-articulation_repro/datasets/RealArt-6/without_table/microwave/2_without_chaos/xyzrgb_13.npz",
+    "pred_only_ply": "sample_05_2_without_chaos_xyzrgb_13_pred_only.ply",
+    "pred_and_gt_ply": "sample_05_2_without_chaos_xyzrgb_13_pred_and_gt.ply",
+    "joints": [
+      {
+        "joint_index": 0,
+        "pred_origin": [
+          0.652209200257492,
+          0.1733029801200029,
+          -0.11012810237439728
+        ],
+        "pred_axis": [
+          -0.707665623376116,
+          -0.014408679249898764,
+          0.706400563033444
+        ],
+        "pred_affordance": [
+          0.6218177666405229,
+          -0.1353644893834938,
+          -0.13661541225837814
+        ],
+        "gt_origin": [
+          0.6218649744987488,
+          0.1933266818523407,
+          -0.1447884738445282
+        ],
+        "gt_axis": [
+          -0.7101749777793884,
+          -0.032883528620004654,
+          0.7032568454742432
+        ],
+        "gt_affordance": [
+          0.6378127336502075,
+          -0.17007380723953247,
+          -0.14567555487155914
+        ],
+        "rotation_error_deg": 1.0833210842170886,
+        "translation_dist_error_cm": 5.023009076649839,
+        "translation_line_error_cm": 4.915284881086576,
+        "affordance_error_cm": 3.927673484193413
+      }
+    ]
+  },
+  {
+    "sample": "sample_06_3_without_chaos_xyzrgb_07",
+    "source_name": "/home/ubuntu/lxd_shared/jyi-articulation_repro/datasets/RealArt-6/without_table/microwave/3_without_chaos/xyzrgb_07.npz",
+    "pred_only_ply": "sample_06_3_without_chaos_xyzrgb_07_pred_only.ply",
+    "pred_and_gt_ply": "sample_06_3_without_chaos_xyzrgb_07_pred_and_gt.ply",
+    "joints": [
+      {
+        "joint_index": 0,
+        "pred_origin": [
+          0.8451692561308033,
+          0.21287989890503928,
+          -0.13348467441413334
+        ],
+        "pred_axis": [
+          -0.6250484616338755,
+          -0.01801979866386274,
+          0.7803779260494493
+        ],
+        "pred_affordance": [
+          0.793076708835923,
+          -0.099439465447482,
+          -0.18002509788876647
+        ],
+        "gt_origin": [
+          0.8194182515144348,
+          0.22211158275604248,
+          -0.15985822677612305
+        ],
+        "gt_axis": [
+          -0.5920856595039368,
+          -0.03793294355273247,
+          0.8049817681312561
+        ],
+        "gt_affordance": [
+          0.8061487674713135,
+          -0.1361103355884552,
+          -0.1864987462759018
+        ],
+        "rotation_error_deg": 2.618616997223273,
+        "translation_dist_error_cm": 3.7998716947651237,
+        "translation_line_error_cm": 0.7731577575680745,
+        "affordance_error_cm": 3.946567568537839
+      }
+    ]
+  },
+  {
+    "sample": "sample_07_3_without_chaos_xyzrgb_16",
+    "source_name": "/home/ubuntu/lxd_shared/jyi-articulation_repro/datasets/RealArt-6/without_table/microwave/3_without_chaos/xyzrgb_16.npz",
+    "pred_only_ply": "sample_07_3_without_chaos_xyzrgb_16_pred_only.ply",
+    "pred_and_gt_ply": "sample_07_3_without_chaos_xyzrgb_16_pred_and_gt.ply",
+    "joints": [
+      {
+        "joint_index": 0,
+        "pred_origin": [
+          0.8123436495449315,
+          0.27852012753697764,
+          -0.0078472497149576
+        ],
+        "pred_axis": [
+          -0.6021292225421601,
+          0.006489688979368431,
+          0.798372271122767
+        ],
+        "pred_affordance": [
+          0.6196268770218991,
+          0.12693292649212012,
+          -0.17869016833874354
+        ],
+        "gt_origin": [
+          0.8128771781921387,
+          0.32540661096572876,
+          -0.023283854126930237
+        ],
+        "gt_axis": [
+          -0.7790080904960632,
+          -0.001868628547526896,
+          0.6270110607147217
+        ],
+        "gt_affordance": [
+          0.6620830297470093,
+          0.05881655588746071,
+          -0.21143068373203278
+        ],
+        "rotation_error_deg": 14.15454574631512,
+        "translation_dist_error_cm": 4.936512672832592,
+        "translation_line_error_cm": 4.723740188837597,
+        "affordance_error_cm": 8.668509789339456
+      }
+    ]
+  },
+  {
+    "sample": "sample_08_4_without_chaos_xyzrgb_09",
+    "source_name": "/home/ubuntu/lxd_shared/jyi-articulation_repro/datasets/RealArt-6/without_table/microwave/4_without_chaos/xyzrgb_09.npz",
+    "pred_only_ply": "sample_08_4_without_chaos_xyzrgb_09_pred_only.ply",
+    "pred_and_gt_ply": "sample_08_4_without_chaos_xyzrgb_09_pred_and_gt.ply",
+    "joints": [
+      {
+        "joint_index": 0,
+        "pred_origin": [
+          0.7826699306488726,
+          0.23606715803878547,
+          -0.08100308600520348
+        ],
+        "pred_axis": [
+          -0.6067276328570994,
+          0.001369862125408285,
+          0.7949086129898065
+        ],
+        "pred_affordance": [
+          0.721758607246275,
+          -0.09520878572682556,
+          -0.13557443039714173
+        ],
+        "gt_origin": [
+          0.7664322257041931,
+          0.2292409986257553,
+          -0.11338669061660767
+        ],
+        "gt_axis": [
+          -0.6313581466674805,
+          -0.10676742345094681,
+          0.7681065201759338
+        ],
+        "gt_affordance": [
+          0.7500420808792114,
+          -0.142317995429039,
+          -0.17850594222545624
+        ],
+        "rotation_error_deg": 6.540964305368294,
+        "translation_dist_error_cm": 3.6864038870291016,
+        "translation_line_error_cm": 2.8761337906307562,
+        "affordance_error_cm": 6.973053296352205
+      }
+    ]
+  },
+  {
+    "sample": "sample_09_4_without_chaos_xyzrgb_19",
+    "source_name": "/home/ubuntu/lxd_shared/jyi-articulation_repro/datasets/RealArt-6/without_table/microwave/4_without_chaos/xyzrgb_19.npz",
+    "pred_only_ply": "sample_09_4_without_chaos_xyzrgb_19_pred_only.ply",
+    "pred_and_gt_ply": "sample_09_4_without_chaos_xyzrgb_19_pred_and_gt.ply",
+    "joints": [
+      {
+        "joint_index": 0,
+        "pred_origin": [
+          0.7658578079411236,
+          0.25037124755063955,
+          0.014269763101263072
+        ],
+        "pred_axis": [
+          -0.6202434310524543,
+          -0.0005054191926838643,
+          0.7844092240582838
+        ],
+        "pred_affordance": [
+          0.509284248973126,
+          0.17569072981409295,
+          -0.14376283288479663
+        ],
+        "gt_origin": [
+          0.7923128604888916,
+          0.2528901696205139,
+          0.020942239090800285
+        ],
+        "gt_axis": [
+          -0.6468721628189087,
+          0.08470456302165985,
+          0.7578796744346619
+        ],
+        "gt_affordance": [
+          0.5095906257629395,
+          0.15516261756420135,
+          -0.20945146679878235
+        ],
+        "rotation_error_deg": 5.338006738899912,
+        "translation_dist_error_cm": 2.7399574988131086,
+        "translation_line_error_cm": 2.3805804902631973,
+        "affordance_error_cm": 6.882219035142024
+      }
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+dataset:
+  path: /home/ubuntu/lxd_shared/jyi-articulation_repro/datasets/RealArt-6/without_table/microwave
+  instances:
+  - 0_without_chaos
+  - 1_without_chaos
+  - 2_without_chaos
+  - 3_without_chaos
+  - 4_without_chaos
+  joint_num: 1
+  resolution: 0.01
+  receptive_field: 10
+  normalize: none
+  sample_points_num: 1024
+  rgb: false
+  denoise: false
+algorithm:
+  voting:
+    voting_num: 120
+    angle_tol: 0.35
+    translation2pc: false
+    rotation_cluster: true
+    multi_candidate: true
+    candidate_threshold: 0.5
+    rotation_multi_neighbor: true
+    neighbor_threshold: 5
+    bmm_size: 100000
+testing:
+  seed: 42
+  device: 0
+  batch_size: 16
+  num_workers: 8
+  training: false
+trained:
+  path: ./outputs/train/formal_microwave_2024_01_16_12_16_57
+abbr: formal_microwave_without_without
+vis: false

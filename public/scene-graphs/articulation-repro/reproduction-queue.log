@@ -1,0 +1,165 @@
+[2026-12-14T13:54:56+00:00] 等待 realart 下载完成
+[2026-12-14T13:54:56+00:00] RealArt-6 已解压，跳过重复解压
+[2026-12-14T13:54:56+00:00] 直接在 GPU 0 上启动 RPMArt RealArt-6 微波炉评估
+dataset:
+  train_path: /data2/junbo/sapien4/train
+  test_path: /data2/junbo/sapien4/test
+  train_categories:
+  - Microwave
+  test_categories:
+  - Microwave
+  joint_num: 1
+  resolution: 0.01
+  receptive_field: 10
+  normalize: none
+  sample_points_num: 1024
+  rgb: false
+  denoise: false
+  path: /home/ubuntu/lxd_shared/jyi-articulation_repro/datasets/RealArt-6/without_table/microwave
+  instances:
+  - 0_without_chaos
+  - 1_without_chaos
+  - 2_without_chaos
+  - 3_without_chaos
+  - 4_without_chaos
+algorithm:
+  sampling:
+    sample_tuples_num: 100000
+    tuple_more_num: 3
+  shot_encoder:
+    hidden_dims:
+    - 128
+    - 128
+    - 128
+    - 128
+    - 128
+    feature_dim: 64
+    bn: false
+    ln: false
+    dropout: 0
+  encoder:
+    hidden_dims:
+    - 128
+    - 128
+    - 128
+    - 128
+    - 128
+    bn: false
+    ln: false
+    dropout: 0
+  voting:
+    rot_bin_num: 36
+    voting_num: 120
+    angle_tol: 0.35
+    translation2pc: false
+    rotation_cluster: true
+    multi_candidate: true
+    candidate_threshold: 0.5
+    rotation_multi_neighbor: true
+    neighbor_threshold: 5
+    bmm_size: 100000
+training:
+  seed: 42
+  device: 7
+  batch_size: 16
+  num_workers: 8
+  epoch_num: 200
+  lr: 0.001
+  weight_decay: 0
+  lambda_rot: 0.1
+  lambda_afford: 1.0
+  lambda_conf: 0.5
+  val_training: true
+  val_training_num: 64
+  val_testing: true
+  val_testing_num: 64
+  test_train: true
+  test_test: true
+abbr: formal_microwave_without_without
+debug: false
+testing:
+  seed: 42
+  device: 0
+  batch_size: 16
+  num_workers: 8
+  training: false
+trained:
+  path: ./outputs/train/formal_microwave_2024_01_16_12_16_57
+vis: false
+
+[2026-12-14 13:55:00,530][test_real][INFO] - Preparing dataset...
+[2026-12-14 13:55:00,569][test_real][INFO] - Prepared dataset.
+[2026-12-14 13:55:00,569][test_real][INFO] - Preparing model...
+[2026-12-14 13:55:00,826][test_real][INFO] - Prepared model.
+[2026-12-14 13:55:00,826][test_real][INFO] - Testing...
+  0%|          | 0/6 [00:00<?, ?it/s] 17%|█▋        | 1/6 [00:45<03:45, 45.14s/it] 33%|███▎      | 2/6 [01:15<02:25, 36.38s/it] 50%|█████     | 3/6 [01:47<01:42, 34.27s/it] 67%|██████▋   | 4/6 [02:29<01:14, 37.28s/it] 83%|████████▎ | 5/6 [03:15<00:40, 40.47s/it]100%|██████████| 6/6 [03:25<00:00, 30.18s/it]100%|██████████| 6/6 [03:25<00:00, 34.24s/it][2026-12-14 13:58:26,273][test_real][INFO] - mean_translation_distance_error = [6.3899283]
+[2026-12-14 13:58:26,273][test_real][INFO] - mean_translation_along_error = [1.2938608]
+[2026-12-14 13:58:26,273][test_real][INFO] - mean_translation_perp_error = [6.055275]
+[2026-12-14 13:58:26,273][test_real][INFO] - mean_translation_plane_error = [5.988887]
+[2026-12-14 13:58:26,274][test_real][INFO] - mean_translation_line_error = [3.7963617]
+[2026-12-14 13:58:26,274][test_real][INFO] - mean_rotation_error = [5.292283]
+[2026-12-14 13:58:26,274][test_real][INFO] - mean_affordance_error = [6.6291423]
+[2026-12-14 13:58:26,275][test_real][INFO] - median_translation_distance_error = [5.7255]
+[2026-12-14 13:58:26,275][test_real][INFO] - median_translation_along_error = [0.98505986]
+[2026-12-14 13:58:26,275][test_real][INFO] - median_translation_perp_error = [5.5142756]
+[2026-12-14 13:58:26,275][test_real][INFO] - median_translation_plane_error = [5.4113817]
+[2026-12-14 13:58:26,275][test_real][INFO] - median_translation_line_error = [3.4644506]
+[2026-12-14 13:58:26,275][test_real][INFO] - median_rotation_error = [4.8926907]
+[2026-12-14 13:58:26,275][test_real][INFO] - median_affordance_error = [5.8849416]
+[2026-12-14 13:58:26,276][test_real][INFO] - max_translation_distance_error = [14.623748]
+[2026-12-14 13:58:26,276][test_real][INFO] - max_translation_along_error = [3.782546]
+[2026-12-14 13:58:26,276][test_real][INFO] - max_translation_perp_error = [14.529319]
+[2026-12-14 13:58:26,276][test_real][INFO] - max_translation_plane_error = [14.699409]
+[2026-12-14 13:58:26,276][test_real][INFO] - max_translation_line_error = [9.431637]
+[2026-12-14 13:58:26,276][test_real][INFO] - max_rotation_error = [22.976362]
+[2026-12-14 13:58:26,276][test_real][INFO] - max_affordance_error = [18.379057]
+[2026-12-14 13:58:26,276][test_real][INFO] - min_translation_distance_error = [2.287551]
+[2026-12-14 13:58:26,276][test_real][INFO] - min_translation_along_error = [0.00659376]
+[2026-12-14 13:58:26,277][test_real][INFO] - min_translation_perp_error = [1.4559199]
+[2026-12-14 13:58:26,277][test_real][INFO] - min_translation_plane_error = [1.2962598]
+[2026-12-14 13:58:26,277][test_real][INFO] - min_translation_line_error = [0.06076928]
+[2026-12-14 13:58:26,277][test_real][INFO] - min_rotation_error = [0.7113441]
+[2026-12-14 13:58:26,277][test_real][INFO] - min_affordance_error = [1.7733202]
+[2026-12-14 13:58:26,277][test_real][INFO] - std_translation_distance_error = [2.945579]
+[2026-12-14 13:58:26,277][test_real][INFO] - std_translation_along_error = [0.94591314]
+[2026-12-14 13:58:26,278][test_real][INFO] - std_translation_perp_error = [3.205063]
+[2026-12-14 13:58:26,278][test_real][INFO] - std_translation_plane_error = [3.224647]
+[2026-12-14 13:58:26,278][test_real][INFO] - std_translation_line_error = [2.5006347]
+[2026-12-14 13:58:26,278][test_real][INFO] - std_rotation_error = [4.004641]
+[2026-12-14 13:58:26,278][test_real][INFO] - std_affordance_error = [3.0582194]
+[2026-12-14 13:58:26,278][test_real][INFO] - translation_outliers_num = 46
+[2026-12-14 13:58:26,278][test_real][INFO] - rotation_outliers_num = 42
+[2026-12-14 13:58:26,278][test_real][INFO] - affordance_outliers_num = 55
+[2026-12-14 13:58:26,278][test_real][INFO] - translation_outliers_ratio = 0.5476190476190477
+[2026-12-14 13:58:26,278][test_real][INFO] - rotation_outliers_ratio = 0.5
+[2026-12-14 13:58:26,278][test_real][INFO] - affordance_outliers_ratio = 0.6547619047619048
+[2026-12-14 13:58:26,278][test_real][INFO] - data_num = 84, joint_num = 1
+[2026-12-14 13:58:26,278][test_real][INFO] - Tested.
+[2026-12-14 13:58:26,278][test_real][INFO] - Testing time: 205.45204401016235
+
+[2026-12-14T13:58:27+00:00] RPMArt 评估结束，退出码: 0
+[2026-12-14T13:58:27+00:00] 等待 articraft 下载完成
+[2026-12-14T13:58:27+00:00] ArtiCraft 预处理文件已存在，跳过重复预处理
+[2026-12-14T13:58:27+00:00] 直接在 GPU 0 上启动 FAMOS ArtiCraft 评估
+[2026-12-14 13:58:30,379][Evaluate][INFO] - Seed set to 7 for sampling
+[2026-12-14 13:58:31,806][Modeling][INFO] - Loading PartField backbone from /home/ubuntu/lxd_shared/jyi-articulation_repro/FAMOS/checkpoints/model_objaverse.ckpt
+[2026-12-14 13:58:33,383][Utils][INFO] - Loaded checkpoint: /home/ubuntu/lxd_shared/jyi-articulation_repro/FAMOS/checkpoints/famos.safetensors. <All keys matched successfully>
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+[2026-12-14 13:58:33,708][Data][INFO] - | Dataset          | Split    | Length   |
+[2026-12-14 13:58:33,710][Data][INFO] - | articraft        | test     |      180 |
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Testing: |          | 0/? [00:00<?, ?it/s][2026-12-14 13:58:33,911][OpenGL.acceleratesupport][INFO] - No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+[2026-12-14 13:58:33,912][OpenGL.acceleratesupport][INFO] - No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+Testing:   0%|          | 0/180 [00:00<?, ?it/s]Testing DataLoader 0:   0%|          | 0/180 [00:00<?, ?it/s]/home/ubuntu/lxd_shared/jyi-articulation_repro/FAMOS/PartField/partfield/model/PVCNN/pv_module/voxelization.py:17: UserWarning: The reduce argument of torch.scatter with Tensor src is deprecated and will be removed in a future PyTorch release. Use torch.scatter_reduce instead for more reduction options. (Triggered internally at /pytorch/aten/src/ATen/native/TensorAdvancedIndexing.cpp:232.)
+  out_feature = result.scatter_(index=indices.long(), src=features, dim=2, reduce='add')
+Testing DataLoader 0:   1%|          | 1/180 [00:00<02:22,  1.26it/s]Testing DataLoader 0:   1%|          | 2/180 [00:00<01:20,  2.21it/s]Testing DataLoader 0:   2%|▏         | 3/180 [00:01<00:59,  2.98it/s]Testing DataLoader 0:   2%|▏         | 4/180 [00:01<00:48,  3.62it/s]Testing DataLoader 0:   3%|▎         | 5/180 [00:01<00:42,  4.11it/s]Testing DataLoader 0:   3%|▎         | 6/180 [00:01<00:38,  4.56it/s]Testing DataLoader 0:   4%|▍         | 7/180 [00:01<00:34,  4.96it/s]Testing DataLoader 0:   4%|▍         | 8/180 [00:01<00:32,  5.26it/s]Testing DataLoader 0:   5%|▌         | 9/180 [00:01<00:30,  5.56it/s]Testing DataLoader 0:   6%|▌         | 10/180 [00:01<00:29,  5.83it/s]Testing DataLoader 0:   6%|▌         | 11/180 [00:01<00:28,  6.03it/s]Testing DataLoader 0:   7%|▋         | 12/180 [00:01<00:26,  6.24it/s]Testing DataLoader 0:   7%|▋         | 13/180 [00:02<00:26,  6.42it/s]Testing DataLoader 0:   8%|▊         | 14/180 [00:02<00:25,  6.56it/s]Testing DataLoader 0:   8%|▊         | 15/180 [00:02<00:24,  6.71it/s]Testing DataLoader 0:   9%|▉         | 16/180 [00:02<00:23,  6.85it/s]Testing DataLoader 0:   9%|▉         | 17/180 [00:02<00:23,  6.96it/s]Testing DataLoader 0:  10%|█         | 18/180 [00:02<00:22,  7.10it/s]Testing DataLoader 0:  11%|█         | 19/180 [00:02<00:22,  7.18it/s]Testing DataLoader 0:  11%|█         | 20/180 [00:02<00:22,  7.26it/s]Testing DataLoader 0:  12%|█▏        | 21/180 [00:02<00:21,  7.37it/s]Testing DataLoader 0:  12%|█▏        | 22/180 [00:02<00:21,  7.45it/s]Testing DataLoader 0:  13%|█▎        | 23/180 [00:03<00:20,  7.51it/s]Testing DataLoader 0:  13%|█▎        | 24/180 [00:03<00:20,  7.61it/s]Testing DataLoader 0:  14%|█▍        | 25/180 [00:03<00:20,  7.68it/s]Testing DataLoader 0:  14%|█▍        | 26/180 [00:03<00:19,  7.73it/s]Testing DataLoader 0:  15%|█▌        | 27/180 [00:03<00:19,  7.81it/s]Testing DataLoader 0:  16%|█▌        | 28/180 [00:03<00:19,  7.87it/s]Testing DataLoader 0:  16%|█▌        | 29/180 [00:03<00:19,  7.91it/s]Testing DataLoader 0:  17%|█▋        | 30/180 [00:03<00:18,  7.97it/s]Testing DataLoader 0:  17%|█▋        | 31/180 [00:03<00:18,  8.03it/s]Testing DataLoader 0:  18%|█▊        | 32/180 [00:03<00:18,  8.06it/s]Testing DataLoader 0:  18%|█▊        | 33/180 [00:04<00:18,  8.11it/s]Testing DataLoader 0:  19%|█▉        | 34/180 [00:04<00:17,  8.16it/s]Testing DataLoader 0:  19%|█▉        | 35/180 [00:04<00:17,  8.19it/s]Testing DataLoader 0:  20%|██        | 36/180 [00:04<00:17,  8.24it/s]Testing DataLoader 0:  21%|██        | 37/180 [00:04<00:17,  8.28it/s]Testing DataLoader 0:  21%|██        | 38/180 [00:04<00:17,  8.31it/s]Testing DataLoader 0:  22%|██▏       | 39/180 [00:04<00:16,  8.35it/s]Testing DataLoader 0:  22%|██▏       | 40/180 [00:04<00:16,  8.39it/s]Testing DataLoader 0:  23%|██▎       | 41/180 [00:04<00:16,  8.41it/s]Testing DataLoader 0:  23%|██▎       | 42/180 [00:04<00:16,  8.44it/s]Testing DataLoader 0:  24%|██▍       | 43/180 [00:05<00:16,  8.48it/s]Testing DataLoader 0:  24%|██▍       | 44/180 [00:05<00:16,  8.49it/s]Testing DataLoader 0:  25%|██▌       | 45/180 [00:05<00:15,  8.53it/s]Testing DataLoader 0:  26%|██▌       | 46/180 [00:05<00:15,  8.56it/s]Testing DataLoader 0:  26%|██▌       | 47/180 [00:05<00:15,  8.57it/s]Testing DataLoader 0:  27%|██▋       | 48/180 [00:05<00:15,  8.60it/s]Testing DataLoader 0:  27%|██▋       | 49/180 [00:05<00:15,  8.63it/s]Testing DataLoader 0:  28%|██▊       | 50/180 [00:05<00:15,  8.64it/s]Testing DataLoader 0:  28%|██▊       | 51/180 [00:05<00:14,  8.66it/s]Testing DataLoader 0:  29%|██▉       | 52/180 [00:05<00:14,  8.69it/s]Testing DataLoader 0:  29%|██▉       | 53/180 [00:06<00:14,  8.70it/s]Testing DataLoader 0:  30%|███       | 54/180 [00:06<00:14,  8.73it/s]Testing DataLoader 0:  31%|███       | 55/180 [00:06<00:14,  8.75it/s]Testing DataLoader 0:  31%|███       | 56/180 [00:06<00:14,  8.77it/s]Testing DataLoader 0:  32%|███▏      | 57/180 [00:06<00:13,  8.79it/s]Testing DataLoader 0:  32%|███▏      | 58/180 [00:06<00:13,  8.81it/s]Testing DataLoader 0:  33%|███▎      | 59/180 [00:06<00:13,  8.82it/s]Testing DataLoader 0:  33%|███▎      | 60/180 [00:06<00:13,  8.83it/s]Testing DataLoader 0:  34%|███▍      | 61/180 [00:06<00:13,  8.86it/s]Testing DataLoader 0:  34%|███▍      | 62/180 [00:06<00:13,  8.86it/s]Testing DataLoader 0:  35%|███▌      | 63/180 [00:07<00:13,  8.88it/s]Testing DataLoader 0:  36%|███▌      | 64/180 [00:07<00:13,  8.90it/s]Testing DataLoader 0:  36%|███▌      | 65/180 [00:07<00:12,  8.91it/s]Testing DataLoader 0:  37%|███▋      | 66/180 [00:07<00:12,  8.92it/s]Testing DataLoader 0:  37%|███▋      | 67/180 [00:07<00:12,  8.94it/s]Testing DataLoader 0:  38%|███▊      | 68/180 [00:07<00:12,  8.96it/s]Testing DataLoader 0:  38%|███▊      | 69/180 [00:07<00:12,  8.99it/s]Testing DataLoader 0:  39%|███▉      | 70/180 [00:07<00:12,  9.00it/s]Testing DataLoader 0:  39%|███▉      | 71/180 [00:07<00:12,  9.02it/s]Testing DataLoader 0:  40%|████      | 72/180 [00:07<00:11,  9.02it/s]Testing DataLoader 0:  41%|████      | 73/180 [00:08<00:11,  9.04it/s]Testing DataLoader 0:  41%|████      | 74/180 [00:08<00:11,  9.05it/s]Testing DataLoader 0:  42%|████▏     | 75/180 [00:08<00:11,  9.06it/s]Testing DataLoader 0:  42%|████▏     | 76/180 [00:08<00:11,  9.07it/s]Testing DataLoader 0:  43%|████▎     | 77/180 [00:08<00:11,  9.08it/s]Testing DataLoader 0:  43%|████▎     | 78/180 [00:08<00:11,  9.09it/s]Testing DataLoader 0:  44%|████▍     | 79/180 [00:08<00:11,  9.09it/s]Testing DataLoader 0:  44%|████▍     | 80/180 [00:08<00:10,  9.11it/s]Testing DataLoader 0:  45%|████▌     | 81/180 [00:08<00:10,  9.11it/s]Testing DataLoader 0:  46%|████▌     | 82/180 [00:08<00:10,  9.12it/s]Testing DataLoader 0:  46%|████▌     | 83/180 [00:09<00:10,  9.13it/s]Testing DataLoader 0:  47%|████▋     | 84/180 [00:09<00:10,  9.13it/s]Testing DataLoader 0:  47%|████▋     | 85/180 [00:09<00:10,  9.14it/s]Testing DataLoader 0:  48%|████▊     | 86/180 [00:09<00:10,  9.15it/s]Testing DataLoader 0:  48%|████▊     | 87/180 [00:09<00:10,  9.15it/s]Testing DataLoader 0:  49%|████▉     | 88/180 [00:09<00:10,  9.16it/s]Testing DataLoader 0:  49%|████▉     | 89/180 [00:09<00:09,  9.17it/s]Testing DataLoader 0:  50%|█████     | 90/180 [00:09<00:09,  9.18it/s]Testing DataLoader 0:  51%|█████     | 91/180 [00:09<00:09,  9.18it/s]Testing DataLoader 0:  51%|█████     | 92/180 [00:10<00:09,  9.19it/s]Testing DataLoader 0:  52%|█████▏    | 93/180 [00:10<00:09,  9.19it/s]Testing DataLoader 0:  52%|█████▏    | 94/180 [00:10<00:09,  9.20it/s]Testing DataLoader 0:  53%|█████▎    | 95/180 [00:10<00:09,  9.21it/s]Testing DataLoader 0:  53%|█████▎    | 96/180 [00:10<00:09,  9.21it/s]Testing DataLoader 0:  54%|█████▍    | 97/180 [00:10<00:09,  9.22it/s]Testing DataLoader 0:  54%|█████▍    | 98/180 [00:10<00:08,  9.23it/s]Testing DataLoader 0:  55%|█████▌    | 99/180 [00:10<00:08,  9.23it/s]Testing DataLoader 0:  56%|█████▌    | 100/180 [00:10<00:08,  9.24it/s]Testing DataLoader 0:  56%|█████▌    | 101/180 [00:10<00:08,  9.24it/s]Testing DataLoader 0:  57%|█████▋    | 102/180 [00:11<00:08,  9.24it/s]Testing DataLoader 0:  57%|█████▋    | 103/180 [00:11<00:08,  9.25it/s]Testing DataLoader 0:  58%|█████▊    | 104/180 [00:11<00:08,  9.26it/s]Testing DataLoader 0:  58%|█████▊    | 105/180 [00:11<00:08,  9.26it/s]Testing DataLoader 0:  59%|█████▉    | 106/180 [00:11<00:07,  9.26it/s]Testing DataLoader 0:  59%|█████▉    | 107/180 [00:11<00:07,  9.27it/s]Testing DataLoader 0:  60%|██████    | 108/180 [00:11<00:07,  9.27it/s]Testing DataLoader 0:  61%|██████    | 109/180 [00:11<00:07,  9.28it/s]Testing DataLoader 0:  61%|██████    | 110/180 [00:11<00:07,  9.28it/s]Testing DataLoader 0:  62%|██████▏   | 111/180 [00:11<00:07,  9.28it/s]Testing DataLoader 0:  62%|██████▏   | 112/180 [00:12<00:07,  9.29it/s]Testing DataLoader 0:  63%|██████▎   | 113/180 [00:12<00:07,  9.29it/s]Testing DataLoader 0:  63%|██████▎   | 114/180 [00:12<00:07,  9.29it/s]Testing DataLoader 0:  64%|██████▍   | 115/180 [00:12<00:06,  9.30it/s]Testing DataLoader 0:  64%|██████▍   | 116/180 [00:12<00:06,  9.31it/s]Testing DataLoader 0:  65%|██████▌   | 117/180 [00:12<00:06,  9.31it/s]Testing DataLoader 0:  66%|██████▌   | 118/180 [00:12<00:06,  9.31it/s]Testing DataLoader 0:  66%|██████▌   | 119/180 [00:12<00:06,  9.32it/s]Testing DataLoader 0:  67%|██████▋   | 120/180 [00:12<00:06,  9.31it/s]Testing DataLoader 0:  67%|██████▋   | 121/180 [00:12<00:06,  9.32it/s]Testing DataLoader 0:  68%|██████▊   | 122/180 [00:13<00:06,  9.33it/s]Testing DataLoader 0:  68%|██████▊   | 123/180 [00:13<00:06,  9.34it/s]Testing DataLoader 0:  69%|██████▉   | 124/180 [00:13<00:05,  9.35it/s]Testing DataLoader 0:  69%|██████▉   | 125/180 [00:13<00:05,  9.35it/s]Testing DataLoader 0:  70%|███████   | 126/180 [00:13<00:05,  9.35it/s]Testing DataLoader 0:  71%|███████   | 127/180 [00:13<00:05,  9.35it/s]Testing DataLoader 0:  71%|███████   | 128/180 [00:13<00:05,  9.36it/s]Testing DataLoader 0:  72%|███████▏  | 129/180 [00:13<00:05,  9.36it/s]Testing DataLoader 0:  72%|███████▏  | 130/180 [00:13<00:05,  9.36it/s]Testing DataLoader 0:  73%|███████▎  | 131/180 [00:13<00:05,  9.37it/s]Testing DataLoader 0:  73%|███████▎  | 132/180 [00:14<00:05,  9.37it/s]Testing DataLoader 0:  74%|███████▍  | 133/180 [00:14<00:05,  9.37it/s]Testing DataLoader 0:  74%|███████▍  | 134/180 [00:14<00:04,  9.37it/s]Testing DataLoader 0:  75%|███████▌  | 135/180 [00:14<00:04,  9.37it/s]Testing DataLoader 0:  76%|███████▌  | 136/180 [00:14<00:04,  9.37it/s]Testing DataLoader 0:  76%|███████▌  | 137/180 [00:14<00:04,  9.38it/s]Testing DataLoader 0:  77%|███████▋  | 138/180 [00:14<00:04,  9.38it/s]Testing DataLoader 0:  77%|███████▋  | 139/180 [00:14<00:04,  9.37it/s]Testing DataLoader 0:  78%|███████▊  | 140/180 [00:14<00:04,  9.38it/s]Testing DataLoader 0:  78%|███████▊  | 141/180 [00:15<00:04,  9.38it/s]Testing DataLoader 0:  79%|███████▉  | 142/180 [00:15<00:04,  9.38it/s]Testing DataLoader 0:  79%|███████▉  | 143/180 [00:15<00:03,  9.39it/s]Testing DataLoader 0:  80%|████████  | 144/180 [00:15<00:03,  9.39it/s]Testing DataLoader 0:  81%|████████  | 145/180 [00:15<00:03,  9.38it/s]Testing DataLoader 0:  81%|████████  | 146/180 [00:15<00:03,  9.38it/s]Testing DataLoader 0:  82%|████████▏ | 147/180 [00:15<00:03,  9.39it/s]Testing DataLoader 0:  82%|████████▏ | 148/180 [00:15<00:03,  9.39it/s]Testing DataLoader 0:  83%|████████▎ | 149/180 [00:15<00:03,  9.39it/s]Testing DataLoader 0:  83%|████████▎ | 150/180 [00:15<00:03,  9.39it/s]Testing DataLoader 0:  84%|████████▍ | 151/180 [00:16<00:03,  9.39it/s]Testing DataLoader 0:  84%|████████▍ | 152/180 [00:16<00:02,  9.39it/s]Testing DataLoader 0:  85%|████████▌ | 153/180 [00:16<00:02,  9.40it/s]Testing DataLoader 0:  86%|████████▌ | 154/180 [00:16<00:02,  9.40it/s]Testing DataLoader 0:  86%|████████▌ | 155/180 [00:16<00:02,  9.39it/s]Testing DataLoader 0:  87%|████████▋ | 156/180 [00:16<00:02,  9.40it/s]Testing DataLoader 0:  87%|████████▋ | 157/180 [00:16<00:02,  9.40it/s]Testing DataLoader 0:  88%|████████▊ | 158/180 [00:16<00:02,  9.40it/s]Testing DataLoader 0:  88%|████████▊ | 159/180 [00:16<00:02,  9.40it/s]Testing DataLoader 0:  89%|████████▉ | 160/180 [00:17<00:02,  9.40it/s]Testing DataLoader 0:  89%|████████▉ | 161/180 [00:17<00:02,  9.40it/s]Testing DataLoader 0:  90%|█████████ | 162/180 [00:17<00:01,  9.41it/s]Testing DataLoader 0:  91%|█████████ | 163/180 [00:17<00:01,  9.40it/s]Testing DataLoader 0:  91%|█████████ | 164/180 [00:17<00:01,  9.40it/s]Testing DataLoader 0:  92%|█████████▏| 165/180 [00:17<00:01,  9.41it/s]Testing DataLoader 0:  92%|█████████▏| 166/180 [00:17<00:01,  9.40it/s]Testing DataLoader 0:  93%|█████████▎| 167/180 [00:17<00:01,  9.40it/s]Testing DataLoader 0:  93%|█████████▎| 168/180 [00:17<00:01,  9.41it/s]Testing DataLoader 0:  94%|█████████▍| 169/180 [00:17<00:01,  9.41it/s]Testing DataLoader 0:  94%|█████████▍| 170/180 [00:18<00:01,  9.41it/s]Testing DataLoader 0:  95%|█████████▌| 171/180 [00:18<00:00,  9.41it/s]Testing DataLoader 0:  96%|█████████▌| 172/180 [00:18<00:00,  9.41it/s]Testing DataLoader 0:  96%|█████████▌| 173/180 [00:18<00:00,  9.42it/s]Testing DataLoader 0:  97%|█████████▋| 174/180 [00:18<00:00,  9.42it/s]Testing DataLoader 0:  97%|█████████▋| 175/180 [00:18<00:00,  9.42it/s]Testing DataLoader 0:  98%|█████████▊| 176/180 [00:18<00:00,  9.42it/s]Testing DataLoader 0:  98%|█████████▊| 177/180 [00:18<00:00,  9.43it/s]Testing DataLoader 0:  99%|█████████▉| 178/180 [00:18<00:00,  9.43it/s]Testing DataLoader 0:  99%|█████████▉| 179/180 [00:18<00:00,  9.44it/s]Testing DataLoader 0: 100%|██████████| 180/180 [00:19<00:00,  9.44it/s]
+  articraft: 180 objects | Seg P/R/F1=88.9/95.3/92.0 | #=321 M/MA/MAO=91.7/90.3/89.1 | AE=1.0 OE=0.016
+Testing DataLoader 0: 100%|██████████| 180/180 [00:19<00:00,  9.44it/s]
+
+Metrics written under results/states_2
+
+[2026-12-14T13:58:56+00:00] FAMOS 评估结束，退出码: 0
+[2026-12-14T13:58:56+00:00] 队列完成 (rpmart_rc=0, famos_rc=0)

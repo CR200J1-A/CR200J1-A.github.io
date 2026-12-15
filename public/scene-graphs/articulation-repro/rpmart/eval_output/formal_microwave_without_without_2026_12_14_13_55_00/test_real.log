@@ -1,0 +1,49 @@
+[2026-12-14 13:55:00,530][test_real][INFO] - Preparing dataset...
+[2026-12-14 13:55:00,569][test_real][INFO] - Prepared dataset.
+[2026-12-14 13:55:00,569][test_real][INFO] - Preparing model...
+[2026-12-14 13:55:00,826][test_real][INFO] - Prepared model.
+[2026-12-14 13:55:00,826][test_real][INFO] - Testing...
+[2026-12-14 13:58:26,273][test_real][INFO] - mean_translation_distance_error = [6.3899283]
+[2026-12-14 13:58:26,273][test_real][INFO] - mean_translation_along_error = [1.2938608]
+[2026-12-14 13:58:26,273][test_real][INFO] - mean_translation_perp_error = [6.055275]
+[2026-12-14 13:58:26,273][test_real][INFO] - mean_translation_plane_error = [5.988887]
+[2026-12-14 13:58:26,274][test_real][INFO] - mean_translation_line_error = [3.7963617]
+[2026-12-14 13:58:26,274][test_real][INFO] - mean_rotation_error = [5.292283]
+[2026-12-14 13:58:26,274][test_real][INFO] - mean_affordance_error = [6.6291423]
+[2026-12-14 13:58:26,275][test_real][INFO] - median_translation_distance_error = [5.7255]
+[2026-12-14 13:58:26,275][test_real][INFO] - median_translation_along_error = [0.98505986]
+[2026-12-14 13:58:26,275][test_real][INFO] - median_translation_perp_error = [5.5142756]
+[2026-12-14 13:58:26,275][test_real][INFO] - median_translation_plane_error = [5.4113817]
+[2026-12-14 13:58:26,275][test_real][INFO] - median_translation_line_error = [3.4644506]
+[2026-12-14 13:58:26,275][test_real][INFO] - median_rotation_error = [4.8926907]
+[2026-12-14 13:58:26,275][test_real][INFO] - median_affordance_error = [5.8849416]
+[2026-12-14 13:58:26,276][test_real][INFO] - max_translation_distance_error = [14.623748]
+[2026-12-14 13:58:26,276][test_real][INFO] - max_translation_along_error = [3.782546]
+[2026-12-14 13:58:26,276][test_real][INFO] - max_translation_perp_error = [14.529319]
+[2026-12-14 13:58:26,276][test_real][INFO] - max_translation_plane_error = [14.699409]
+[2026-12-14 13:58:26,276][test_real][INFO] - max_translation_line_error = [9.431637]
+[2026-12-14 13:58:26,276][test_real][INFO] - max_rotation_error = [22.976362]
+[2026-12-14 13:58:26,276][test_real][INFO] - max_affordance_error = [18.379057]
+[2026-12-14 13:58:26,276][test_real][INFO] - min_translation_distance_error = [2.287551]
+[2026-12-14 13:58:26,276][test_real][INFO] - min_translation_along_error = [0.00659376]
+[2026-12-14 13:58:26,277][test_real][INFO] - min_translation_perp_error = [1.4559199]
+[2026-12-14 13:58:26,277][test_real][INFO] - min_translation_plane_error = [1.2962598]
+[2026-12-14 13:58:26,277][test_real][INFO] - min_translation_line_error = [0.06076928]
+[2026-12-14 13:58:26,277][test_real][INFO] - min_rotation_error = [0.7113441]
+[2026-12-14 13:58:26,277][test_real][INFO] - min_affordance_error = [1.7733202]
+[2026-12-14 13:58:26,277][test_real][INFO] - std_translation_distance_error = [2.945579]
+[2026-12-14 13:58:26,277][test_real][INFO] - std_translation_along_error = [0.94591314]
+[2026-12-14 13:58:26,278][test_real][INFO] - std_translation_perp_error = [3.205063]
+[2026-12-14 13:58:26,278][test_real][INFO] - std_translation_plane_error = [3.224647]
+[2026-12-14 13:58:26,278][test_real][INFO] - std_translation_line_error = [2.5006347]
+[2026-12-14 13:58:26,278][test_real][INFO] - std_rotation_error = [4.004641]
+[2026-12-14 13:58:26,278][test_real][INFO] - std_affordance_error = [3.0582194]
+[2026-12-14 13:58:26,278][test_real][INFO] - translation_outliers_num = 46
+[2026-12-14 13:58:26,278][test_real][INFO] - rotation_outliers_num = 42
+[2026-12-14 13:58:26,278][test_real][INFO] - affordance_outliers_num = 55
+[2026-12-14 13:58:26,278][test_real][INFO] - translation_outliers_ratio = 0.5476190476190477
+[2026-12-14 13:58:26,278][test_real][INFO] - rotation_outliers_ratio = 0.5
+[2026-12-14 13:58:26,278][test_real][INFO] - affordance_outliers_ratio = 0.6547619047619048
+[2026-12-14 13:58:26,278][test_real][INFO] - data_num = 84, joint_num = 1
+[2026-12-14 13:58:26,278][test_real][INFO] - Tested.
+[2026-12-14 13:58:26,278][test_real][INFO] - Testing time: 205.45204401016235
