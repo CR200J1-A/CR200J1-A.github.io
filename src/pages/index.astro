@@ -102,6 +102,13 @@ if (!images[imagePath])
         <p class='text-muted-foreground'>Explore my FunFact scene graphs, MoMa-SG interaction visualizations, and OpenFunGraph evaluation results together.</p>
         <Button title='Explore scene graph experiments' class='w-fit' href='/scene-graphs/' variant='ahead' />
       </Section>
+      <Section title='3D Asset Reconstruction Benchmark'>
+        <p class='text-muted-foreground'>Compare single-view 3D generation (SF3D, SPAR3D, TRELLIS.2), parametric watertight reconstruction (Agent+Skill), and 26-view RGB-D textured fusion (MV-TSDF) across all 32 GSO objects and ABO6 with interactive 3D viewers and quantitative charts.</p>
+        <div class='flex flex-wrap gap-3'>
+          <Button title='Explore 3D reconstruction results' class='w-fit' href='/3d-recon/' variant='ahead' />
+          <Button title='GitHub Repository' class='w-fit' href='https://github.com/CR200J1-A/Asset2Sim-3D-Recon' target='_blank' variant='button' />
+        </div>
+      </Section>
       {
         allPostsByDate.length > 0 && (
           <Section title='Posts'>

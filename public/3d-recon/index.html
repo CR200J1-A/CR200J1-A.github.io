@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D Object Reconstruction Benchmark · Junyi Yang</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/">← Junyi Yang</a>
+      <nav class="nav">
+        <a href="#compare">单图 vs 多图 3D 对照</a>
+        <a href="#all32">全部 32 个彩色模型</a>
+        <a href="#metrics">定量指标可视化</a>
+        <a href="#overview">总览图</a>
+        <a class="gh-pill" href="https://github.com/CR200J1-A/Asset2Sim-3D-Recon" target="_blank" rel="noreferrer">GitHub Repo ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="kicker">Asset2Sim · Single-View &amp; Multi-View 3D Reconstruction</p>
+      <h1>单图与多图三维物体重建实验可视化</h1>
+      <p class="lead">
+        汇总对比单图生成基线（<strong>SF3D</strong>、<strong>SPAR3D</strong>、<strong>TRELLIS.2</strong>）、参数化水密重建（<strong>Agent+Skill</strong>）与 26 视角 RGB-D 体素融合（<strong>MV-TSDF</strong>）在 GSO32 与 ABO6 上的三维资产与几何指标。所有模型均支持鼠标拖动旋转与滚轮缩放。
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi"><span class="kpi-label">GSO32 评测对象</span><strong>32</strong><small>8 大类日常物体</small></div>
+        <div class="kpi"><span class="kpi-label">单图最优 (TRELLIS.2)</span><strong>0.01542</strong><small>中位 Chamfer-L1 ↓ · F@2% 72.1%</small></div>
+        <div class="kpi"><span class="kpi-label">多视角融合 (MV-TSDF)</span><strong>0.00524</strong><small>中位 Chamfer-L1 ↓ · F@2% 100.0%</small></div>
+        <div class="kpi"><span class="kpi-label">参数化重建 (Agent+Skill)</span><strong>16 / 16</strong><small>GSO16 水密率 · 含 CoACD 凸包</small></div>
+      </div>
+    </section>
+
+    <section class="panel" id="compare">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Interactive Comparison</p>
+          <h2>单图 vs 多图三维重建对照</h2>
+          <p class="sec-desc">在相同物体上自由切换 SF3D、SPAR3D、TRELLIS.2、MV-TSDF（26 视角 RGB-D 彩色重建）与 Agent+Skill（纯几何水密网格）。</p>
+        </div>
+        <span class="badge" id="cmp-index">01 / 09</span>
+      </div>
+
+      <div class="control-block">
+        <span class="label">选择对象</span>
+        <div class="pill-row" id="cmp-cases"></div>
+      </div>
+
+      <div class="stage-grid">
+        <div class="stage">
+          <div class="stage-bar top">
+            <span>三维重建预览</span>
+            <strong id="cmp-model-name">TRELLIS.2</strong>
+          </div>
+          <model-viewer
+            id="cmp-viewer"
+            camera-controls
+            touch-action="pan-y"
+            orientation="0deg -90deg 0deg"
+            shadow-intensity="0.6"
+            exposure="1"
+            loading="lazy"
+          ></model-viewer>
+          <div class="stage-bar bottom">
+            <span id="cmp-state">正在加载三维模型…</span>
+            <span>拖动旋转 · 滚轮缩放</span>
+          </div>
+        </div>
+        <aside class="side-card">
+          <span class="label">输入参考图</span>
+          <div class="img-box"><img id="cmp-input" alt="Input image" /></div>
+          <h3 id="cmp-obj-name">Chrome stool</h3>
+          <p class="meta-text" id="cmp-meta"></p>
+        </aside>
+      </div>
+
+      <div class="control-block footer-row">
+        <span class="label">切换方法</span>
+        <div class="pill-row" id="cmp-models"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="all32">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">All 32 Textured GSO32 Meshes</p>
+          <h2>全部 32 个彩色物体 3D 交互查看（MV-TSDF）</h2>
+          <p class="sec-desc">26 视角标定 RGB-D TSDF 融合（res=224）+ 1024×1024 UV 彩色纹理投影 + CoACD 凸分解。点击任意物体即可拖动查看。</p>
+        </div>
+        <span class="badge" id="tsdf-index">01 / 32</span>
+      </div>
+
+      <div class="control-block">
+        <span class="label">按类别筛选</span>
+        <div class="pill-row" id="tsdf-cats"></div>
+        <span class="label" style="margin-top:12px">选择物体（共 32 个）</span>
+        <div class="pill-row" id="tsdf-objs"></div>
+      </div>
+
+      <div class="stage-grid">
+        <div class="stage">
+          <div class="stage-bar top">
+            <span>彩色三维网格（MV-TSDF）</span>
+            <strong id="tsdf-tag">gso_backpack</strong>
+          </div>
+          <model-viewer
+            id="tsdf-viewer"
+            camera-controls
+            touch-action="pan-y"
+            orientation="0deg -90deg 0deg"
+            shadow-intensity="0.6"
+            exposure="1"
+            loading="lazy"
+          ></model-viewer>
+          <div class="stage-bar bottom">
+            <span id="tsdf-state">正在加载三维模型…</span>
+            <span>拖动旋转 · 滚轮缩放</span>
+          </div>
+        </div>
+        <aside class="side-card">
+          <span class="label" id="tsdf-group">SOFT GOODS</span>
+          <h3 id="tsdf-title">gso_backpack</h3>
+          <p class="meta-text" id="tsdf-gso"></p>
+          <dl class="stat-list" id="tsdf-stats"></dl>
+          <div class="nav-btns">
+            <button type="button" id="tsdf-prev">← 上一个</button>
+            <button type="button" id="tsdf-next">下一个 →</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel" id="metrics">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Quantitative Benchmark</p>
+          <h2>定量指标可视化对照</h2>
+          <p class="sec-desc">统一评测协议下的对象级中位数对比（绿色柱条代表当前指标最优值）。</p>
+        </div>
+        <div class="pill-row" id="dataset-tabs">
+          <button type="button" data-ds="GSO32" aria-pressed="true">GSO32 (32)</button>
+          <button type="button" data-ds="GSO16" aria-pressed="false">GSO16 (+Agent+Skill)</button>
+          <button type="button" data-ds="ABO6" aria-pressed="false">ABO6 (PBR)</button>
+        </div>
+      </div>
+
+      <div class="note-box" id="ds-note"></div>
+      <div class="cards-grid" id="metric-cards"></div>
+
+      <details class="details-box" open>
+        <summary>指标汇总表（对象级中位数）</summary>
+        <div class="table-wrap">
+          <table>
+            <thead id="sum-head"></thead>
+            <tbody id="sum-body"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="details-box">
+        <summary>逐对象详细数据表</summary>
+        <div class="table-wrap">
+          <table id="obj-table"></table>
+        </div>
+      </details>
+    </section>
+
+    <section class="panel" id="overview">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Visual Overview</p>
+          <h2>32 个物体参考网格 vs 彩色重建总览图</h2>
+          <p class="sec-desc">左侧为 GSO 参考网格渲染，右侧为 MV-TSDF 重建的带纹理 GLB 渲染。</p>
+        </div>
+      </div>
+      <div class="sheets">
+        <img src="./figures/gso32-mv-tsdf-page1.png" alt="GSO32 MV-TSDF Overview Page 1" loading="lazy" />
+        <img src="./figures/gso32-mv-tsdf-page2.png" alt="GSO32 MV-TSDF Overview Page 2" loading="lazy" />
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>Data &amp; 3D Assets hosted at <a href="https://github.com/CR200J1-A/Asset2Sim-3D-Recon" target="_blank" rel="noreferrer">CR200J1-A/Asset2Sim-3D-Recon</a> · Built for <a href="/">CR200J1-A.github.io</a></p>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

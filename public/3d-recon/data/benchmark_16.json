@@ -1,0 +1,481 @@
+{
+  "summary": {
+    "count": 16,
+    "mean_chamfer_l1_norm": 0.0257,
+    "mean_fscore_1pct": 35.93,
+    "mean_fscore_2pct": 70.06,
+    "watertight_count": 16
+  },
+  "objects": {
+    "gso_box": {
+      "group": "packaging",
+      "meta": {
+        "type": "parametric_box",
+        "extents_m": [
+          0.2718,
+          0.05592,
+          0.27115
+        ],
+        "center_m": [
+          0.00046,
+          3e-05,
+          0.13559
+        ]
+      },
+      "metrics": {
+        "longest_edge_m": 0.2718,
+        "chamfer_l1_norm": 0.00956,
+        "fscore_1pct": 57.3,
+        "fscore_2pct": 99.03,
+        "ref_watertight": false,
+        "pred_watertight": true,
+        "ref_faces": 1462,
+        "pred_faces": 12
+      },
+      "coacd_parts": 1
+    },
+    "gso_crayons": {
+      "group": "packaging",
+      "meta": {
+        "type": "parametric_box",
+        "extents_m": [
+          0.07402,
+          0.02962,
+          0.1166
+        ],
+        "center_m": [
+          1e-05,
+          -3e-05,
+          0.05828
+        ]
+      },
+      "metrics": {
+        "longest_edge_m": 0.1166,
+        "chamfer_l1_norm": 0.01871,
+        "fscore_1pct": 45.24,
+        "fscore_2pct": 83.86,
+        "ref_watertight": false,
+        "pred_watertight": true,
+        "ref_faces": 7562,
+        "pred_faces": 12
+      },
+      "coacd_parts": 1
+    },
+    "gso_bottle": {
+      "group": "packaging",
+      "meta": {
+        "type": "parametric_solid_revolve",
+        "center_xy_m": [
+          0.00084,
+          -0.00211
+        ],
+        "height_m": 0.19908
+      },
+      "metrics": {
+        "longest_edge_m": 0.19908,
+        "chamfer_l1_norm": 0.01243,
+        "fscore_1pct": 46.08,
+        "fscore_2pct": 82.83,
+        "ref_watertight": false,
+        "pred_watertight": true,
+        "ref_faces": 17068,
+        "pred_faces": 6048
+      },
+      "coacd_parts": 2
+    },
+    "gso_jar": {
+      "group": "packaging",
+      "meta": {
+        "type": "parametric_solid_revolve",
+        "center_xy_m": [
+          -0.00036,
+          -0.00156
+        ],
+        "height_m": 0.09647
+      },
+      "metrics": {
+        "longest_edge_m": 0.09647,
+        "chamfer_l1_norm": 0.01584,
+        "fscore_1pct": 40.33,
+        "fscore_2pct": 66.6,
+        "ref_watertight": false,
+        "pred_watertight": true,
+        "ref_faces": 9344,
+        "pred_faces": 6048
+      },
+      "coacd_parts": 2
+    },
+    "gso_mug": {
+      "group": "vessels",
+      "meta": {
+        "type": "parametric_vessel_with_handle",
+        "center_xy_m": [
+          -0.01963,
+          -0.00239
+        ],
+        "inner_floor_z_m": 0.00726,
+        "cavity_depth_mm": 87.5,
+        "handle": {
+          "theta_deg": 5.67,
+          "r_body_m": 0.0605,
+          "tube_radii_m": [
+            0.0072,
+            0.011
+          ]
+        }
+      },
+      "metrics": {
+        "longest_edge_m": 0.16566,
+        "chamfer_l1_norm": 0.00996,
+        "fscore_1pct": 60.55,
+        "fscore_2pct": 94.51,
+        "ref_watertight": false,
+        "pred_watertight": true,
+        "ref_faces": 8716,
+        "pred_faces": 12440
+      },
+      "coacd_parts": 32,
+      "probe_depth_mm": {
+        "ref_mesh": 84.8,
+        "agent_skill_mesh": 87.5,
+        "single_convex_hull": 0.0,
+        "coacd_005": 86.5
+      }
+    },
+    "gso_bowl": {
+      "group": "vessels",
+      "meta": {
+        "type": "parametric_open_vessel",
+        "center_xy_m": [
+          -0.00059,
+          -0.00016
+        ],
+        "inner_floor_z_m": 0.00589,
+        "cavity_depth_mm": 125.8
+      },
+      "metrics": {
+        "longest_edge_m": 0.28428,
+        "chamfer_l1_norm": 0.00947,
+        "fscore_1pct": 58.51,
+        "fscore_2pct": 98.84,
+        "ref_watertight": false,
+        "pred_watertight": true,
+        "ref_faces": 10364,
+        "pred_faces": 12264
+      },
+      "coacd_parts": 32,
+      "probe_depth_mm": {
+        "ref_mesh": -1.0,
+        "agent_skill_mesh": 125.8,
+        "single_convex_hull": 0.0,
+        "coacd_005": 125.8
+      }
+    },
+    "gso_ramekin": {
+      "group": "vessels",
+      "meta": {
+        "type": "parametric_open_vessel",
+        "center_xy_m": [
+          -0.00015,
+          -5e-05
+        ],
+        "inner_floor_z_m": 0.00555,
+        "cavity_depth_mm": 37.8
+      },
+      "metrics": {
+        "longest_edge_m": 0.08868,
+        "chamfer_l1_norm": 0.0129,
+        "fscore_1pct": 46.57,
+        "fscore_2pct": 80.63,
+        "ref_watertight": false,
+        "pred_watertight": true,
+        "ref_faces": 16274,
+        "pred_faces": 11424
+      },
+      "coacd_parts": 20,
+      "probe_depth_mm": {
+        "ref_mesh": 35.4,
+        "agent_skill_mesh": 37.8,
+        "single_convex_hull": -0.0,
+        "coacd_005": 37.8
+      }
+    },
+    "gso_pitcher": {
+      "group": "vessels",
+      "meta": {
+        "type": "parametric_vessel_with_handle",
+        "center_xy_m": [
+          -0.01544,
+          -0.00535
+        ],
+        "inner_floor_z_m": 0.07631,
+        "cavity_depth_mm": 202.1,
+        "handle": {
+          "theta_deg": 163.74,
+          "r_body_m": 0.0699,
+          "tube_radii_m": [
+            0.0072,
+            0.011
+          ]
+        }
+      },
+      "metrics": {
+        "longest_edge_m": 0.27845,
+        "chamfer_l1_norm": 0.0663,
+        "fscore_1pct": 8.44,
+        "fscore_2pct": 24.96,
+        "ref_watertight": false,
+        "pred_watertight": true,
+        "ref_faces": 9344,
+        "pred_faces": 11600
+      },
+      "coacd_parts": 32,
+      "probe_depth_mm": {
+        "ref_mesh": 72.6,
+        "agent_skill_mesh": 18.1,
+        "single_convex_hull": 0.0,
+        "coacd_005": 12.1
+      }
+    },
+    "gso_frypan": {
+      "group": "cookware",
+      "meta": {
+        "type": "parametric_vessel_with_handle",
+        "center_xy_m": [
+          -0.00024,
+          -0.00016
+        ],
+        "inner_floor_z_m": 0.01452,
+        "cavity_depth_mm": 131.7,
+        "handle": {
+          "theta_deg": -171.18,
+          "r_body_m": 0.1347,
+          "tube_radii_m": [
+            0.0072,
+            0.011
+          ]
+        }
+      },
+      "metrics": {
+        "longest_edge_m": 0.32363,
+        "chamfer_l1_norm": 0.02858,
+        "fscore_1pct": 58.55,
+        "fscore_2pct": 87.42,
+        "ref_watertight": false,
+        "pred_watertight": true,
+        "ref_faces": 8262,
+        "pred_faces": 12240
+      },
+      "coacd_parts": 32,
+      "probe_depth_mm": {
+        "ref_mesh": 129.7,
+        "agent_skill_mesh": 12.5,
+        "single_convex_hull": 0.0,
+        "coacd_005": 8.9
+      }
+    },
+    "gso_bundt": {
+      "group": "cookware",
+      "meta": {
+        "type": "parametric_open_vessel",
+        "center_xy_m": [
+          0.00131,
+          0.0007
+        ],
+        "inner_floor_z_m": 0.08089,
+        "cavity_depth_mm": 19.0
+      },
+      "metrics": {
+        "longest_edge_m": 0.26387,
+        "chamfer_l1_norm": 0.03619,
+        "fscore_1pct": 23.07,
+        "fscore_2pct": 52.48,
+        "ref_watertight": false,
+        "pred_watertight": true,
+        "ref_faces": 16052,
+        "pred_faces": 7560
+      },
+      "coacd_parts": 9,
+      "probe_depth_mm": {
+        "ref_mesh": 18.5,
+        "agent_skill_mesh": 19.0,
+        "single_convex_hull": 0.0,
+        "coacd_005": 18.4
+      }
+    },
+    "gso_plate": {
+      "group": "cookware",
+      "meta": {
+        "type": "parametric_open_vessel",
+        "center_xy_m": [
+          -0.00328,
+          0.00242
+        ],
+        "inner_floor_z_m": 0.0061,
+        "cavity_depth_mm": 32.8
+      },
+      "metrics": {
+        "longest_edge_m": 0.27354,
+        "chamfer_l1_norm": 0.02997,
+        "fscore_1pct": 16.46,
+        "fscore_2pct": 59.5,
+        "ref_watertight": false,
+        "pred_watertight": true,
+        "ref_faces": 4088,
+        "pred_faces": 11256
+      },
+      "coacd_parts": 22,
+      "probe_depth_mm": {
+        "ref_mesh": 29.6,
+        "agent_skill_mesh": 32.8,
+        "single_convex_hull": -0.0,
+        "coacd_005": 32.8
+      }
+    },
+    "gso_flowerpot": {
+      "group": "cookware",
+      "meta": {
+        "type": "parametric_open_vessel",
+        "center_xy_m": [
+          -0.00023,
+          -0.00015
+        ],
+        "inner_floor_z_m": 0.00962,
+        "cavity_depth_mm": 207.2
+      },
+      "metrics": {
+        "longest_edge_m": 0.24986,
+        "chamfer_l1_norm": 0.01289,
+        "fscore_1pct": 38.87,
+        "fscore_2pct": 88.1,
+        "ref_watertight": false,
+        "pred_watertight": true,
+        "ref_faces": 5820,
+        "pred_faces": 11928
+      },
+      "coacd_parts": 32,
+      "probe_depth_mm": {
+        "ref_mesh": -1.0,
+        "agent_skill_mesh": 207.2,
+        "single_convex_hull": 0.0,
+        "coacd_005": 207.2
+      }
+    },
+    "gso_basket": {
+      "group": "open_structure",
+      "meta": {
+        "type": "parametric_open_tray",
+        "extents_m": [
+          0.27046,
+          0.26803,
+          0.21751
+        ],
+        "wall_thickness_m": 0.01,
+        "floor_thickness_m": 0.01,
+        "cavity_depth_mm": 207.5
+      },
+      "metrics": {
+        "longest_edge_m": 0.27046,
+        "chamfer_l1_norm": 0.03433,
+        "fscore_1pct": 8.21,
+        "fscore_2pct": 38.7,
+        "ref_watertight": false,
+        "pred_watertight": true,
+        "ref_faces": 85812,
+        "pred_faces": 60
+      },
+      "coacd_parts": 18,
+      "probe_depth_mm": {
+        "ref_mesh": 202.7,
+        "agent_skill_mesh": 207.5,
+        "single_convex_hull": 0.0,
+        "coacd_005": 206.0
+      }
+    },
+    "gso_organizer": {
+      "group": "open_structure",
+      "meta": {
+        "type": "parametric_open_tray",
+        "extents_m": [
+          0.36073,
+          0.25745,
+          0.26873
+        ],
+        "wall_thickness_m": 0.01,
+        "floor_thickness_m": 0.01,
+        "cavity_depth_mm": 258.7
+      },
+      "metrics": {
+        "longest_edge_m": 0.36073,
+        "chamfer_l1_norm": 0.06156,
+        "fscore_1pct": 10.21,
+        "fscore_2pct": 36.61,
+        "ref_watertight": false,
+        "pred_watertight": true,
+        "ref_faces": 89522,
+        "pred_faces": 60
+      },
+      "coacd_parts": 16,
+      "probe_depth_mm": {
+        "ref_mesh": 246.1,
+        "agent_skill_mesh": 258.7,
+        "single_convex_hull": 0.0,
+        "coacd_005": 256.5
+      }
+    },
+    "gso_file_sorter": {
+      "group": "open_structure",
+      "meta": {
+        "type": "parametric_open_tray",
+        "extents_m": [
+          0.25064,
+          0.17392,
+          0.15606
+        ],
+        "wall_thickness_m": 0.008,
+        "floor_thickness_m": 0.008,
+        "cavity_depth_mm": 148.1
+      },
+      "metrics": {
+        "longest_edge_m": 0.25064,
+        "chamfer_l1_norm": 0.03944,
+        "fscore_1pct": 11.92,
+        "fscore_2pct": 45.71,
+        "ref_watertight": false,
+        "pred_watertight": true,
+        "ref_faces": 6440,
+        "pred_faces": 60
+      },
+      "coacd_parts": 16,
+      "probe_depth_mm": {
+        "ref_mesh": 1.5,
+        "agent_skill_mesh": 148.1,
+        "single_convex_hull": 0.0,
+        "coacd_005": 146.7
+      }
+    },
+    "gso_spatula": {
+      "group": "open_structure",
+      "meta": {
+        "type": "parametric_segmented_extrude",
+        "extents_m": [
+          0.24012,
+          0.06786,
+          0.02467
+        ],
+        "segments": 10
+      },
+      "metrics": {
+        "longest_edge_m": 0.24012,
+        "chamfer_l1_norm": 0.0131,
+        "fscore_1pct": 44.51,
+        "fscore_2pct": 81.24,
+        "ref_watertight": false,
+        "pred_watertight": true,
+        "ref_faces": 4494,
+        "pred_faces": 120
+      },
+      "coacd_parts": 5
+    }
+  }
+}
