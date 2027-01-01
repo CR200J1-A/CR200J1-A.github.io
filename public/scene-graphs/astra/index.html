@@ -5,256 +5,316 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Astra V14 · 14 个室内三维场景图</title>
 <style>
-*{box-sizing:border-box}
-body{margin:auto;padding:24px 4%;max-width:1360px;background:#f5f7f3;color:#152c2f;font:15.5px/1.6 system-ui,"Noto Sans CJK SC",sans-serif}
-nav,header,.bar,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-nav{border-bottom:1px solid #c9d6d1;padding-bottom:14px}
-nav .nav-links{display:flex;gap:16px;flex-wrap:wrap}
-a,small,code{color:#126358}a{text-decoration:none}a:hover{text-decoration:underline}
-header{margin:28px 0 18px}
-h1{font-size:clamp(26px,3.8vw,46px);line-height:1.15;margin:8px 0}
-h2{font-size:1.45rem;margin:0 0 10px}
-h3{font-size:1.05rem;margin:0 0 8px}
-p{margin:6px 0;color:#48605c}
-section{margin:24px 0}
-select,button,input[type="search"]{font:inherit;color:inherit;border:1px solid #aec2bd;border-radius:8px;background:#fff;padding:7px 11px}
-select,button{cursor:pointer}button:hover{background:#ebf4ef}
-.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px}
-.card{background:#fff;border:1px solid #d7e2dd;border-radius:14px;padding:16px;min-width:0}
-.tag{display:inline-block;font-size:.74rem;font-weight:650;padding:2px 8px;border-radius:999px;background:#e5f2ee;color:#126358;margin-bottom:6px}
-.workspace{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(280px,1fr);gap:14px}
-canvas{width:100%;display:block;background:#102236;border-radius:10px;touch-action:none;cursor:grab}
-canvas:active{cursor:grabbing}
-aside.list{overflow:auto;max-height:610px}
-aside.list button{display:block;width:100%;text-align:left;margin-bottom:6px;padding:8px 10px;border-radius:8px;border:1px solid #dce5e1;background:#fafcfa}
-aside.list button.on{background:#e4f4ef;border-color:#126358}
-aside.list small{display:block;font-size:12px;color:#526b67}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.filters input{flex:1;min-width:140px}
-.trace img,#moment img{width:100%;max-width:740px;border-radius:8px;display:block;margin:8px 0}
+:root{--bg:#f6f7f9;--surface:#fff;--surface-2:#f1f4f6;--ink:#0f172a;--ink-2:#334155;--muted:#64748b;--line:#e2e8f0;--line-strong:#cbd5e1;--accent:#0f766e;--accent-soft:#e6f4f2;--accent-2:#0284c7;--warn:#c2410c;--danger:#b91c1c;--dark:#0c1721;--dark-2:#122633;--radius:14px;--radius-sm:9px;--shadow:0 1px 2px rgba(15,23,42,.04),0 6px 20px rgba(15,23,42,.04);--shadow-lg:0 10px 34px rgba(15,23,42,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,h4,p{margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84em;background:var(--surface-2);color:#0f4c46;padding:1px 5px;border-radius:5px}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:clamp(16px,4vw,48px)}
+
+.topbar{position:sticky;top:0;z-index:40;background:rgba(12,23,33,.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
+.topbar-inner{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-block:8px}
+.brand{color:#e2e8f0;font-weight:650;font-size:.92rem}.brand:hover{color:#fff;text-decoration:none}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{color:#cbd5e1;font-size:.86rem;font-weight:550;padding:6px 12px;border-radius:999px}
+.nav a:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
+
+.hero{background:radial-gradient(900px 420px at 85% -10%,rgba(20,184,166,.24),transparent 65%),radial-gradient(700px 380px at 10% 110%,rgba(14,165,233,.14),transparent 65%),linear-gradient(155deg,var(--dark),var(--dark-2));color:#f8fafc;padding:clamp(42px,6.5vw,66px) 0 clamp(34px,5vw,50px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5eead4;margin-bottom:12px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 10px #2dd4bf}
+.hero h1{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.12;font-weight:780;letter-spacing:-.025em}
+.hero-sub{margin-top:12px;color:#cbd5e1;max-width:66ch}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-size:.88rem;font-weight:600;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn-primary{background:#14b8a6;border-color:#14b8a6;color:#062825}.btn-primary:hover{background:#2dd4bf;text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#f1f5f9}.btn-ghost:hover{background:rgba(255,255,255,.16);text-decoration:none}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:15px 17px}
+.kpi-val{font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:780;font-variant-numeric:tabular-nums}
+.kpi-label{font-size:.8rem;color:#94a3b8;margin-top:3px}.kpi-note{font-size:.75rem;color:#5eead4;margin-top:2px}
+
+.section{padding:44px 0;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.section:last-of-type{border-bottom:0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sec-kicker{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.sec-head h2{font-size:clamp(1.4rem,2.4vw,1.85rem);font-weight:760;letter-spacing:-.02em}
+.sec-desc{color:var(--muted);font-size:.9rem;margin-top:4px;max-width:66ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0}
+
+.select,.search{font:inherit;font-size:.88rem;padding:7px 11px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:#fff;color:var(--ink)}
+.segmented{display:inline-flex;padding:3px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);gap:2px;flex-wrap:wrap}
+.segmented button{border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:.81rem;font-weight:600;padding:5px 10px;border-radius:7px;cursor:pointer}
+.segmented button.active{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(15,23,42,.08)}
+
+.workspace{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:14px}
+.viewport{position:relative;border-radius:var(--radius);overflow:hidden;background:radial-gradient(circle at 50% 45%,#16293a,#0b141d);border:1px solid #1e3345;box-shadow:var(--shadow-lg)}
+canvas{width:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.hud-top,.hud-bottom{position:absolute;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.hud-top{top:12px;pointer-events:none}.hud-bottom{bottom:12px}
+.hud-pill{background:rgba(11,20,29,.78);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);color:#e2e8f0;padding:4px 10px;border-radius:999px;font-size:.76rem}
+.hud-btn{border:1px solid rgba(255,255,255,.22);background:rgba(15,23,42,.78);color:#f1f5f9;font:inherit;font-size:.76rem;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer}
+.hud-btn:hover{background:rgba(20,184,166,.35);border-color:#5eead4}
+
+.side-panel{display:flex;flex-direction:column;gap:10px;padding:14px;max-height:580px}
+.edge-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;padding-right:3px}
+.edge-item{width:100%;text-align:left;border:1px solid var(--line);background:#fafbfc;border-radius:var(--radius-sm);padding:8px 10px;cursor:pointer}
+.edge-item:hover{border-color:#99f6e4;background:#f2fbfa}
+.edge-item.active{border-color:var(--accent);background:var(--accent-soft)}
+.edge-item-top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:650;font-size:.86rem}
+.edge-item-sub{font-size:.77rem;color:var(--muted);margin-top:2px}
+.badge{font-size:.7rem;font-weight:680;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink-2)}
+.badge-teal{background:var(--accent-soft);color:var(--accent)}
+
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+dl.kv{display:grid;grid-template-columns:6.2rem minmax(0,1fr);gap:5px 10px;font-size:.84rem;margin:8px 0 0}
+dl.kv dt{color:var(--muted)}dl.kv dd{margin:0;font-variant-numeric:tabular-nums}
+.media-strip img{width:100%;border-radius:var(--radius-sm);border:1px solid var(--line);display:block;margin-top:8px}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
-.chips button{font-size:13px;padding:4px 9px}
-.chips button.on{background:#e4f4ef;border-color:#126358;font-weight:600}
-.scroller{overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
-th,td{padding:7px 9px;border-bottom:1px solid #e1e9e6;text-align:right}
+.chip{font:inherit;font-size:.77rem;padding:4px 9px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;color:var(--ink-2);cursor:pointer}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) 115px;gap:12px;align-items:center;font-size:.85rem}
+.bar-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-row.is-best .bar-name{color:var(--accent)}
+.bar-track{height:12px;background:#edf2f4;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:#94a3b8}
+.bar-row.is-best .bar-fill{background:linear-gradient(90deg,#0f766e,#14b8a6)}
+.bar-row.is-v13 .bar-fill{background:#3b82f6}
+.bar-row.is-fun .bar-fill{background:#f97316}
+.bar-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+.bar-val small{font-weight:500;color:var(--muted);font-size:.74rem;margin-left:4px}
+
+.err-grid,.method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.method-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.method-card{border-top:3px solid var(--line-strong);display:flex;flex-direction:column;gap:8px}
+.method-card.p{border-top-color:var(--accent)}.method-card.b{border-top-color:var(--accent-2)}.method-card.a{border-top-color:#d97706}.method-card.i{border-top-color:#6366f1}
+.method-card p{font-size:.84rem;color:var(--ink-2)}
+.err-card{border-left:4px solid var(--warn)}.err-card.r{border-left-color:var(--danger)}.err-card.b{border-left-color:var(--accent-2)}.err-card.i{border-left-color:#6366f1}
+.err-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.err-num{font-size:1.5rem;font-weight:800;color:var(--warn);font-variant-numeric:tabular-nums}
+.err-card.r .err-num{color:var(--danger)}.err-card.b .err-num{color:var(--accent-2)}.err-card.i .err-num{color:#4338ca}
+.err-card ul{margin:0;padding-left:18px;font-size:.86rem;color:var(--ink-2)}.err-card li{margin-bottom:6px}
+
+details.fold{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px}
+details.fold summary{cursor:pointer;font-weight:650;font-size:.9rem}
+.scroller{overflow:auto;max-height:420px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
 th:first-child,td:first-child{text-align:left}
-th{background:#eef4f1;position:sticky;top:0}
-tr.hl td{background:#e8f5f0;font-weight:600}
-.err h3{color:#9a3b14}
-.err ul{margin:6px 0 0;padding-left:18px;font-size:14px}
-.err li{margin-bottom:6px}
-.links{justify-content:flex-start;margin:10px 0;font-size:14px}
-code{background:#ebf0ee;padding:1px 4px;border-radius:4px;font-size:.86em}
-.note{font-size:13.5px;color:#516965}
-@media(max-width:860px){.workspace{grid-template-columns:1fr}aside.list{max-height:320px}}
+th{background:var(--surface-2);position:sticky;top:0}tr.hl td{background:var(--accent-soft);font-weight:650;color:#0f4c46}
+.dl-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:.82rem}
+.dl-row a{padding:4px 10px;border-radius:7px;border:1px solid var(--line-strong);background:#fff;color:var(--ink-2)}
+.dl-row a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.note{font-size:.84rem;color:var(--muted)}
+.footer{padding:26px 0 38px;color:var(--muted);font-size:.84rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:1060px){.kpi-grid,.method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:1fr}.side-panel{max-height:360px}}
+@media(max-width:720px){.kpi-grid,.method-grid,.detail-grid,.err-grid{grid-template-columns:1fr}.bar-row{grid-template-columns:115px minmax(0,1fr) 82px;gap:8px}}
 </style>
 </head>
 <body>
-<nav>
-  <a href="../">← 三维场景图主页</a>
-  <div class="nav-links">
-    <a href="#methods">方法实现</a>
-    <a href="#preview">三维预览</a>
-    <a href="#metrics">评测指标</a>
-    <a href="#errors">典型错误</a>
-    <a href="https://cr200j1-a.github.io/scene-graph-experiments/#astra">实验归档 ↗</a>
-  </div>
-</nav>
-
-<header>
-  <div>
-    <small>FUNGRAPH3D · EXPERIMENT 14 · 14 SCENES</small>
-    <h1>Astra V14 · 视频交互与三维功能图</h1>
-    <p id="summary">正在加载 Astra V14 数据…</p>
-  </div>
-  <div class="bar">
-    <select id="scene" aria-label="选择场景"></select>
-    <button id="next" type="button">下一场景 →</button>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../">← 三维场景图主页</a>
+    <nav class="nav">
+      <a href="#preview">三维预览</a>
+      <a href="#benchmarks">评测图表</a>
+      <a href="#methods">方法实现</a>
+      <a href="#errors">典型错误</a>
+      <a href="https://cr200j1-a.github.io/scene-graph-experiments/">完整实验归档 ↗</a>
+    </nav>
   </div>
 </header>
 
-<section id="methods">
-  <h2>方法实现概览</h2>
-  <div class="grid4">
-    <article class="card">
-      <span class="tag">主实现 · Astra V14</span>
-      <h3>手部跟踪 + 三维几何融合</h3>
-      <p>沿用 V13 多视角 SAM + CLIP 三维图；在 480×270 视频副本每 5 帧运行 MediaPipe Hand Landmarker 0.10.21（9,993 抽样帧中 4,752 帧检出手），结合 V7 位姿/检测（962 有效位姿）与双向 LK 光流补偿背景单应性，筛选 63 个投影候选（52 稳定、21 运动、4 单自由度拟合），最终保留 33 个事件、30 条定时边与 9 条组级补检边。</p>
-      <small>1,168 节点 · 221 功能边 · 84 空间边</small>
-    </article>
-    <article class="card">
-      <span class="tag">FunFact (Qwen3-VL-Plus)</span>
-      <h3>VLM 开放词汇推理</h3>
-      <p>利用 Qwen3-VL-Plus 执行开放词汇物体/部件识别与视觉功能关系推理，按置信度阈值 0.5 评测三元组。不依赖目标集训练，但缺少交互视频约束。</p>
-      <small>1,158 节点 · Top-10 预测 658 条边</small>
-    </article>
-    <article class="card">
-      <span class="tag">OpenFunGraph</span>
-      <h3>开源本地批处理管线</h3>
-      <p>运行 GSA → SLAM 建图 → 图构建 → 刚体分析 → 关系推断流程。14 个场景中 7 个完成（0–6），7 个在中间阶段中止（7–13）。</p>
-      <small>7/14 完成 · 无 P@10 统计日志</small>
-    </article>
-    <article class="card">
-      <span class="tag">MoMa-SG</span>
-      <h3>Arti4D 关节参数估计</h3>
-      <p>在 HSR 与 RH201 7 个可动场景上使用真值交互片段进行三维点云分割与旋转/滑动关节拟合，导出 54 条记录与彩色点云。</p>
-      <small>50/54 拟合成功 · 4 条失败</small>
-    </article>
-  </div>
-</section>
-
-<section id="preview">
-  <h2>结果预览与交互浏览</h2>
-  <div class="filters">
-    <select id="mode" aria-label="关系筛选">
-      <option value="all">全部关系</option>
-      <option value="video">有视频线索</option>
-      <option value="functional">功能关系</option>
-      <option value="spatial">空间与连接</option>
-      <option value="review">定位待复核</option>
-    </select>
-    <input id="query" type="search" placeholder="搜索物体、部件或动作…">
-    <button id="home" type="button">全景</button>
-    <button id="focus" type="button">聚焦两端</button>
-    <label><input id="show-cloud" type="checkbox" checked> 点云</label>
-    <label><input id="show-links" type="checkbox" checked> 连线</label>
-    <button id="download-scene" type="button">下载本场景 JSON ↓</button>
-  </div>
-  <div class="workspace">
-    <div class="card">
-      <canvas id="plot" width="1200" height="660" aria-label="Astra V14 三维点云预览"></canvas>
-      <p class="note">拖动旋转 · 滚轮缩放 · 双击复位 · 橙色为起点，青色为终点。</p>
-      <h3 id="edge-title"></h3>
-      <p id="edge-info" class="note"></p>
-      <div id="trace" class="trace"></div>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">FunGraph3D · Experiment 14 · Interactive Explorer</div>
+    <h1>Astra V14 · 三维场景图与视频交互</h1>
+    <p class="hero-sub">在多视角三维场景图基础上融入 MediaPipe 手部关键点跟踪、双向 LK 光流与短时单自由度运动拟合，提供 14 个真实室内场景的交互预览、量化对比与错误分析。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#preview">浏览三维场景 ↓</a>
+      <a class="btn btn-ghost" href="#benchmarks">查看指标对比</a>
+      <button class="btn btn-ghost" id="download-scene" type="button">下载当前场景 JSON</button>
     </div>
-    <aside class="card list" id="edge-list" aria-label="关系列表"></aside>
-  </div>
-  <div class="links">
-    <a href="./graphs.json" download>下载全部 graphs.json</a>
-    <a href="./scores.json" download>下载 scores.json</a>
-    <a href="./coverage.csv" download>coverage.csv</a>
-    <a href="./comparison.csv" download>comparison.csv</a>
-    <a href="./video.csv" download>video.csv</a>
-  </div>
-  <div class="card" style="margin-top:12px">
-    <h3>交互时间线（点击查看前/中/后三帧）</h3>
-    <p class="note">时间线源自 V4 观察记录，亮度跨度可能受自动曝光或视角移动影响。</p>
-    <div id="events" class="chips"></div>
-    <div id="moment"></div>
-  </div>
-  <div class="card" style="margin-top:12px">
-    <h3>短时单自由度关节拟合预览（fitted.jpg）</h3>
-    <p class="note">自上而下：0kitchen 6 s、5kitchen 73 s、6kitchen 92 s、9bedroom 0 s。<code>fit.value</code> 为相对锚点估计，非关节极限；5kitchen 实例尚不明确。</p>
-    <a href="./fitted.jpg"><img src="./fitted.jpg" loading="lazy" alt="Astra V14 关节拟合预览" style="max-width:100%;border-radius:8px"></a>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-val">51.00%</div><div class="kpi-label">三元组 F1@10</div><div class="kpi-note">14 场景微平均 · vs FunFact 28.15%</div></div>
+      <div class="kpi"><div class="kpi-val">115 / 230</div><div class="kpi-label">三元组 R@10 命中</div><div class="kpi-note">精确率 52.04%（221 条预测）</div></div>
+      <div class="kpi"><div class="kpi-val">1,168</div><div class="kpi-label">候选三维节点</div><div class="kpi-note">221 功能边 · 84 空间边</div></div>
+      <div class="kpi"><div class="kpi-val">39 条</div><div class="kpi-label">带视频/组级线索边</div><div class="kpi-note">4,752 检出手帧 · 962 有效位姿</div></div>
+    </div>
   </div>
 </section>
 
-<section id="metrics">
-  <h2>评测指标对比</h2>
-  <div class="card" style="margin-bottom:14px">
-    <h3>14 场景微平均（悬停查看分子 / 分母）</h3>
-    <p class="note">沿用 V13 的 CLIP 节点匹配与 BERT 排他三元组评测；strict 要求相交体积占较小框体积 &gt; 0.1。V10（geofusion/image）使用目标集监督，V14 为开发集实验。</p>
-    <div id="bench14" class="scroller"></div>
-  </div>
-  <div class="card" style="margin-bottom:14px">
-    <h3>7 场景子集对照（对齐 OpenFunGraph 日志）</h3>
-    <p class="note">仅包含 OpenFunGraph 完成评估的 0–6 号共 7 个场景；OpenFunGraph 未输出 P@10。</p>
-    <div id="bench7" class="scroller"></div>
-  </div>
-  <div class="card">
-    <h3>Astra V14 逐场景视频 / 手部 / 候选覆盖率</h3>
-    <div id="cov-table" class="scroller"></div>
-  </div>
-</section>
+<main class="wrap">
+  <section id="preview" class="section">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Interactive 3D Preview</div>
+        <h2>三维点云与关系浏览</h2>
+        <p class="sec-desc" id="summary">正在加载 Astra V14 数据…</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <select id="scene" class="select" aria-label="选择场景"></select>
+        <button id="next" class="btn" type="button">下一场景 →</button>
+      </div>
+    </div>
 
-<section id="errors">
-  <h2>典型错误对比分析</h2>
-  <div class="grid4">
-    <article class="card err">
-      <h3>Astra V14</h3>
-      <ul>
-        <li><strong>严格定位回退：</strong><code>1bathroom</code> 命中由 2/7 降至 strict 下的 <strong>0/7</strong>；整体 F1@10 由 51.00% 降至 49.67%（115 → 112 命中）。</li>
-        <li><strong>组级时间线索歧义：</strong><code>5kitchen</code> 6 个烤箱旋钮共享左右组时段，无法将操作效果唯一归给单个旋钮。</li>
-        <li><strong>覆盖缺口：</strong><code>7bedroom</code> 无可靠投影候选（0/63），不能当作未发生操作。</li>
-        <li><strong>拟合与深度限制：</strong>无逐帧深度，投影接近不证实物理接触；轴先验未由运动独立标定。</li>
-      </ul>
-    </article>
-    <article class="card err">
-      <h3>FunFact (Qwen3-VL-Plus)</h3>
-      <ul>
-        <li><strong>过度预测导致低精确：</strong>14 场景命中 125/230（R@10 54.35%），但预测 <strong>658 条</strong>边，P@10 仅 <strong>19.00%</strong>，F1@10 仅 <strong>28.15%</strong>。</li>
-        <li><strong>高虚警场景：</strong><code>11bedroom</code> 62 预测仅命中 1（F1 2.82%），<code>2livingroom</code> 27 预测命中 1（F1 6.25%），<code>1bathroom</code> 42 预测命中 2（F1 7.84%）。</li>
-      </ul>
-    </article>
-    <article class="card err">
-      <h3>OpenFunGraph</h3>
-      <ul>
-        <li><strong>7/14 场景中途失败：</strong><code>slam_obj</code>（7bedroom, 8bathroom）、<code>build_graph</code>（9bedroom, 11bedroom）、<code>ana_rigid</code>（10kitchen, 12kitchen）、<code>gsa</code>（13bathroom）。</li>
-        <li><strong>完成场景漏检严重：</strong><code>2livingroom_video0</code> 0 条边 / 0.0% 召回；<code>6kitchen_video1</code> R@10 仅 7.69%（2/26）。</li>
-      </ul>
-    </article>
-    <article class="card err">
-      <h3>MoMa-SG</h3>
-      <ul>
-        <li><strong>HSR 视角集中失败：</strong>54 条记录中 4 条失败均在 HSR：<code>15-44-54</code> #4、<code>15-49-46</code> #0/#1、<code>15-53-13</code> #3。</li>
-        <li><strong>评测指标缺口：</strong>无对应关节轴方向/原点/类型真值，暂无法计算误差；依赖真值交互片段。</li>
-      </ul>
-    </article>
-  </div>
-</section>
+    <div class="workspace">
+      <div class="viewport">
+        <canvas id="plot" width="1200" height="650" aria-label="Astra V14 三维点云预览"></canvas>
+        <div class="hud-top">
+          <span class="hud-pill">拖动旋转 · 滚轮缩放 · 双击复位</span>
+          <span class="hud-pill">🟠 起点 &nbsp; 🔵 终点</span>
+        </div>
+        <div class="hud-bottom">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <label class="hud-pill" style="cursor:pointer"><input id="show-cloud" type="checkbox" checked> 点云</label>
+            <label class="hud-pill" style="cursor:pointer"><input id="show-links" type="checkbox" checked> 连线</label>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button id="focus" class="hud-btn" type="button">聚焦两端</button>
+            <button id="home" class="hud-btn" type="button">全景</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card side-panel">
+        <div class="segmented" id="mode-tabs">
+          <button type="button" data-mode="all" class="active">全部</button>
+          <button type="button" data-mode="video">视频</button>
+          <button type="button" data-mode="functional">功能</button>
+          <button type="button" data-mode="spatial">空间</button>
+          <button type="button" data-mode="review">待复核</button>
+        </div>
+        <input id="query" class="search" type="search" placeholder="搜索物体、部件或动作…">
+        <div id="edge-list" class="edge-list"></div>
+      </aside>
+    </div>
+
+    <div class="detail-grid">
+      <div class="card">
+        <h3>当前关系与视频投影线索</h3>
+        <div id="edge-detail"></div>
+        <div id="trace" class="media-strip"></div>
+      </div>
+      <div class="card">
+        <h3>交互时间线（前 / 中 / 后三帧）</h3>
+        <p class="note">源自 V4 观察记录；亮度差可能受自动曝光影响。</p>
+        <div id="events" class="chips"></div>
+        <div id="moment" class="media-strip"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>短时单自由度关节拟合预览（<code>fitted.jpg</code>）</h3>
+      <p class="note">自上而下：0kitchen 6 s、5kitchen 73 s、6kitchen 92 s、9bedroom 0 s。<code>fit.value</code> 为相对锚点估计，非关节极限；5kitchen 实例尚不明确。</p>
+      <a href="./fitted.jpg"><img src="./fitted.jpg" loading="lazy" alt="fitted.jpg" style="width:100%;border-radius:10px;margin-top:10px;border:1px solid var(--line)"></a>
+    </div>
+
+    <div class="dl-row">
+      <a href="./graphs.json" download>下载 graphs.json</a>
+      <a href="./scores.json" download>下载 scores.json</a>
+      <a href="./coverage.csv" download>coverage.csv</a>
+      <a href="./comparison.csv" download>comparison.csv</a>
+      <a href="./video.csv" download>video.csv</a>
+    </div>
+  </section>
+
+  <section id="benchmarks" class="section">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Quantitative Results</div>
+        <h2>评测指标可视化对比</h2>
+        <p class="sec-desc">点击右侧指标切换条形图；沿用 V13 CLIP 节点匹配与 BERT 排他三元组口径。</p>
+      </div>
+      <div class="segmented" id="metric-tabs">
+        <button type="button" data-metric="f1" class="active">F1@10</button>
+        <button type="button" data-metric="r10">三元组 R@10</button>
+        <button type="button" data-metric="p10">三元组 P@10</button>
+        <button type="button" data-metric="n10">节点 R@10</button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+        <strong id="chart-title">14 场景微平均 · 三元组 F1@10</strong>
+        <span class="note">青色：Astra V14 · 蓝色：V13/V12 · 橙色：FunFact</span>
+      </div>
+      <div id="chart-bars" class="bars"></div>
+    </div>
+    <details class="fold">
+      <summary>展开完整 14 场景 / 7 场景数值表与覆盖率明细</summary>
+      <h4 style="margin-top:12px">14 场景微平均</h4><div id="bench14" class="scroller"></div>
+      <h4 style="margin-top:14px">7 场景子集（对齐 OpenFunGraph 日志）</h4><div id="bench7" class="scroller"></div>
+      <h4 style="margin-top:14px">逐场景视频 / 手部 / 候选覆盖率</h4><div id="cov-table" class="scroller"></div>
+    </details>
+  </section>
+
+  <section id="methods" class="section">
+    <div class="sec-head"><div><div class="sec-kicker">Implementation</div><h2>四种方法的实现对比</h2></div></div>
+    <div class="method-grid">
+      <article class="card method-card p"><span class="badge badge-teal">主实现 · 实验 14</span><h3>Astra V14</h3><p>SAM+CLIP 三维图 + MediaPipe Hand Landmarker（9,993 抽样帧，4,752 检出手）+ V7 位姿（962）+ 双向 LK 光流与 1-DoF 拟合。</p></article>
+      <article class="card method-card b"><span class="badge">基线 · Qwen3-VL-Plus</span><h3>FunFact</h3><p>调用 Qwen3-VL-Plus 开放词汇推理物体/部件与功能边，按置信度 0.5 评测三元组。召回高但虚警边多。</p></article>
+      <article class="card method-card a"><span class="badge">开源批处理</span><h3>OpenFunGraph</h3><p>GSA → SLAM → 图构建 → 刚体分析 → 关系导出。14 场景中 7 个完成（0–6），7 个中途失败（7–13）。</p></article>
+      <article class="card method-card i"><span class="badge">Arti4D 关节估计</span><h3>MoMa-SG</h3><p>使用真值交互片段进行三维点云分割与旋转/滑动关节拟合，54 条记录中 50 成功、4 失败。</p></article>
+    </div>
+  </section>
+
+  <section id="errors" class="section">
+    <div class="sec-head"><div><div class="sec-kicker">Failure Analysis</div><h2>典型错误对比分析</h2></div></div>
+    <div class="err-grid">
+      <article class="card err-card"><div class="err-head"><h3>Astra V14</h3><span class="err-num">0 / 7</span></div><ul><li><code>1bathroom</code> 在严格定位（IoU_min &gt; 0.1）下由 2/7 降至 0/7，整体 F1@10 由 51.00% 降至 49.67%。</li><li><code>5kitchen</code> 6 个烤箱旋钮共享左右组时段，存在归因歧义。</li><li><code>7bedroom</code> 无可靠投影候选（0/63）；无逐帧深度，投影接近不等于物理接触。</li></ul></article>
+      <article class="card err-card b"><div class="err-head"><h3>FunFact</h3><span class="err-num">19.0%</span></div><ul><li>预测 <strong>658 条</strong>边（约为 V14 的 3 倍），P@10 仅 19.00%，F1@10 仅 28.15%。</li><li><code>11bedroom</code> 62 预测仅命中 1（F1 2.82%），<code>2livingroom</code> 27 预测命中 1。</li></ul></article>
+      <article class="card err-card r"><div class="err-head"><h3>OpenFunGraph</h3><span class="err-num">50%</span></div><ul><li>7/14 场景中止：<code>slam_obj</code>（7, 8）、<code>build_graph</code>（9, 11）、<code>ana_rigid</code>（10, 12）、<code>gsa</code>（13）。</li><li><code>2livingroom_video0</code> 导出 0 条边 / 0.0% 召回；日志无 P@10。</li></ul></article>
+      <article class="card err-card i"><div class="err-head"><h3>MoMa-SG</h3><span class="err-num">4 / 54</span></div><ul><li>4 条失败均在 HSR 视角（<code>15-44-54</code> #4、<code>15-49-46</code> #0/#1、<code>15-53-13</code> #3）。</li><li>缺少关节轴/类型真值，暂无法计算角度或原点误差。</li></ul></article>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span>Junyi Yang · Astra V14 (FunGraph3D)</span>
+  <span><a href="../">三维场景图主页</a> · <a href="https://cr200j1-a.github.io/scene-graph-experiments/">实验归档 ↗</a></span>
+</footer>
 
 <script>
-const $=id=>document.getElementById(id);
-const cv=$('plot'), ctx=cv.getContext('2d');
-let G=[], S=null, g=null, pts=new Int16Array(), edges=[], sel=null, at=[0,0,0], scale=1, az=-0.65, el=0.81, zoom=1;
+const $=id=>document.getElementById(id), cv=$('plot'), ctx=cv.getContext('2d');
+let G=[], S=null, g=null, pts=new Int16Array(), edges=[], mode='all', sel=null, at=[0,0,0], scale=1, az=-0.65, el=0.81, zoom=1;
 const pct=p=>p&&p[1]?(100*p[0]/p[1]).toFixed(2)+'%':'—';
-const f1=(r,p)=>r&&p&&(r[1]+p[1])?(200*r[0]/(r[1]+p[1])).toFixed(2)+'%':'—';
+const f1v=(r,p)=>r&&p&&(r[1]+p[1])?(200*r[0]/(r[1]+p[1])):null;
 
 function project(p){
   const x=(p[0]-at[0])*scale*zoom, y=(p[1]-at[1])*scale*zoom, z=(p[2]-at[2])*scale*zoom;
   const d=x*Math.sin(az)+y*Math.cos(az);
-  return [600+x*Math.cos(az)-y*Math.sin(az), 330-z*Math.cos(el)+d*Math.sin(el)];
+  return [600+x*Math.cos(az)-y*Math.sin(az), 325-z*Math.cos(el)+d*Math.sin(el)];
 }
-
 function draw(){
-  ctx.clearRect(0,0,1200,660);
+  ctx.clearRect(0,0,1200,650);
   const ca=Math.cos(az), sa=Math.sin(az), ce=Math.cos(el), se=Math.sin(el), m=scale*zoom;
   if($('show-cloud').checked && pts.length){
-    const img=ctx.createImageData(1200,660), buf=new Uint32Array(img.data.buffer), zbuf=new Float32Array(buf.length).fill(-1e9);
+    const img=ctx.createImageData(1200,650), buf=new Uint32Array(img.data.buffer), zbuf=new Float32Array(buf.length).fill(-1e9);
     for(let i=0;i<pts.length;i+=6){
       const x=pts[i]/1000-at[0], y=pts[i+1]/1000-at[1], z=pts[i+2]/1000-at[2];
-      const d=x*sa+y*ca, u=Math.round(600+m*(x*ca-y*sa)), v=Math.round(330+m*(d*se-z*ce)), depth=d*ce+z*se;
-      if(u<2||v<2||u>=1197||v>=657) continue;
-      const color=(228<<24)|(pts[i+5]<<16)|(pts[i+4]<<8)|pts[i+3];
-      for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){
-        const idx=(v+a)*1200+u+b;
-        if(zbuf[idx]<depth){buf[idx]=color;zbuf[idx]=depth;}
-      }
+      const d=x*sa+y*ca, u=Math.round(600+m*(x*ca-y*sa)), v=Math.round(325+m*(d*se-z*ce)), depth=d*ce+z*se;
+      if(u<2||v<2||u>=1197||v>=647) continue;
+      const color=(232<<24)|(pts[i+5]<<16)|(pts[i+4]<<8)|pts[i+3];
+      for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const idx=(v+a)*1200+u+b;if(zbuf[idx]<depth){buf[idx]=color;zbuf[idx]=depth;}}
     }
     ctx.putImageData(img,0,0);
   }
-  const xy={};
-  for(const [k,n] of Object.entries(g.nodes)) xy[k]=project(n.center);
-  const seg=(e,col,w)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(...xy[e.source]);ctx.lineTo(...xy[e.target]);ctx.stroke();};
-  if($('show-links').checked) edges.forEach(e=>seg(e,'#b5e4ff99',2.4));
-  const dot=(k,col,r)=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(...xy[k],r,0,Math.PI*2);ctx.fill();};
-  for(const k in xy){dot(k,'#081825',6.5);dot(k,g.nodes[k].quality==='review'?'#ffcf79':'#d7f6ff',3.8);}
+  const xy={}; for(const [k,n] of Object.entries(g.nodes)) xy[k]=project(n.center);
+  const seg=(e,c,w)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(...xy[e.source]);ctx.lineTo(...xy[e.target]);ctx.stroke();};
+  if($('show-links').checked) edges.forEach(e=>seg(e,'#94d2e880',2));
+  const dot=(k,c,r)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(...xy[k],r,0,Math.PI*2);ctx.fill();};
+  for(const k in xy){dot(k,'#081825',6);dot(k,g.nodes[k].quality==='review'?'#fbbf24':'#cffafe',3.4);}
   if(!sel) return;
   seg(sel,'#ffffff',3.8);
   [sel.source,sel.target].forEach((k,i)=>{
-    const col=i?'#51edd4':'#ffae60';
-    dot(k,col,9.5);
-    const [rawX,rawY]=xy[k], txt=g.nodes[k].name;
-    ctx.font='bold 20px system-ui';
-    const w=ctx.measureText(txt).width+20;
-    const x=Math.min(Math.max(4,rawX+10),1196-w), y=Math.min(Math.max(4,rawY+(i?14:-44)),620);
-    ctx.fillStyle='#0c192af0';ctx.fillRect(x,y,w,32);
-    ctx.fillStyle=col;ctx.fillText(txt,x+10,y+23);
+    const col=i?'#2dd4bf':'#fb923c'; dot(k,col,9.5);
+    const [rx,ry]=xy[k], txt=g.nodes[k].name; ctx.font='bold 19px system-ui';
+    const w=ctx.measureText(txt).width+20, x=Math.min(Math.max(4,rx+10),1196-w), y=Math.min(Math.max(4,ry+(i?14:-42)),610);
+    ctx.fillStyle='#0c1721f0';ctx.fillRect(x,y,w,31);ctx.fillStyle=col;ctx.fillText(txt,x+10,y+22);
   });
 }
-
 function reset(){
   const ps=Object.values(g.nodes).map(n=>n.center);
   at=[0,1,2].map(j=>ps.reduce((s,p)=>s+p[j],0)/ps.length);
@@ -262,99 +322,83 @@ function reset(){
   scale=295/Math.max(0.01,...ps.map(p=>Math.hypot(p[0]-at[0],p[1]-at[1],p[2]-at[2])));
   draw();
 }
-
-function selectEdge(e,idx){
-  sel=e;
-  [...$('edge-list').children].forEach((b,i)=>b.className=i===idx?'on':'');
-  $('trace').replaceChildren();
-  if(!e){$('edge-title').textContent='没有符合条件的关系';$('edge-info').textContent='';draw();return;}
-  $('edge-title').textContent=`${e.zh} · ${e.interaction}`;
-  $('edge-info').textContent=`中心间距 ${e.distance_m.toFixed(2)} m · ${e.type==='functional'?'功能关系':'空间/连接'} · 起点：${g.nodes[e.source].name} → 终点：${g.nodes[e.target].name}`;
-  if(e.video_seconds?.length){
-    for(const sec of e.video_seconds){
-      const a=g.video_candidates?.find(v=>v.second===sec);
-      if(!a) continue;
-      $('trace').innerHTML+=`<p class="note">${a.time.toFixed(2)} s · ${a.moving?'局部运动候选':'手部邻近'} · 指尖距离 ${a.tip} px · 绿色为投影，黄色为手部${a.fitted?' · 含短时拟合':''}</p><img src="./clips/${a.image}" loading="lazy" alt="${sec}s 视频投影">`;
-    }
-  } else if(e.interval_start!==undefined){
-    const a=g.timeline?.find(v=>v.start===e.interval_start);
-    if(a) $('trace').innerHTML=`<p class="note">${a.start}–${a.end} s · 组级操作线索，未独立验证单个部件</p><img src="./clips/${a.image}" loading="lazy" alt="${a.start}s 组级线索">`;
+function selectEdge(idx){
+  sel=edges[idx]||null;
+  [...$('edge-list').children].forEach((b,i)=>b.classList.toggle('active',i===idx));
+  $('edge-detail').replaceChildren(); $('trace').replaceChildren();
+  if(!sel){$('edge-detail').innerHTML='<p class="note">当前筛选下没有匹配关系。</p>';draw();return;}
+  const src=g.nodes[sel.source], tgt=g.nodes[sel.target];
+  const vid=sel.video_seconds?.length?sel.video_seconds.join(', ')+' s':(sel.interval_start!==undefined?`组级 ${sel.interval_start}–${sel.interval_end??'?'} s`:'无新视频锚点');
+  $('edge-detail').innerHTML=`<dl class="kv"><dt>中文关系</dt><dd><strong>${sel.zh}</strong></dd><dt>英文描述</dt><dd>${sel.interaction}</dd><dt>起点 → 终点</dt><dd>${src.name} → ${tgt.name}</dd><dt>类型 / 间距</dt><dd>${sel.type==='functional'?'功能关系':'空间/连接'} · ${sel.distance_m.toFixed(2)} m</dd><dt>视频线索</dt><dd>${vid}</dd></dl>`;
+  if(sel.video_seconds?.length) for(const sec of sel.video_seconds){
+    const a=g.video_candidates?.find(v=>v.second===sec); if(!a) continue;
+    $('trace').innerHTML+=`<p class="note" style="margin-top:8px">${a.time.toFixed(2)} s · ${a.moving?'局部运动候选':'手部邻近'} · 指尖 ${a.tip} px${a.fitted?' · 含短时拟合':''}</p><img src="./clips/${a.image}" loading="lazy">`;
+  } else if(sel.interval_start!==undefined){
+    const a=g.timeline?.find(v=>v.start===sel.interval_start);
+    if(a) $('trace').innerHTML=`<p class="note" style="margin-top:8px">${a.start}–${a.end} s · 组级操作线索 · ${a.part}</p><img src="./clips/${a.image}" loading="lazy">`;
   }
   draw();
 }
-
 function updateEdges(){
-  const m=$('mode').value, q=$('query').value.trim().toLowerCase();
+  const q=$('query').value.trim().toLowerCase();
   edges=g.edges.filter(e=>{
-    const hasVid=Boolean(e.video_seconds?.length || e.interval_start!==undefined);
-    const okMode=m==='all'||(m==='video'&&hasVid)||m===e.type||(m==='review'&&[e.source,e.target].some(k=>g.nodes[k].quality==='review'));
-    const txt=[e.zh,e.interaction,g.nodes[e.source].name,g.nodes[e.target].name].join(' ').toLowerCase();
-    return okMode && (!q || txt.includes(q));
+    const hv=Boolean(e.video_seconds?.length||e.interval_start!==undefined);
+    const ok=mode==='all'||(mode==='video'&&hv)||mode===e.type||(mode==='review'&&[e.source,e.target].some(k=>g.nodes[k].quality==='review'));
+    return ok && (!q||[e.zh,e.interaction,g.nodes[e.source].name,g.nodes[e.target].name].join(' ').toLowerCase().includes(q));
   });
-  $('edge-list').replaceChildren();
+  const list=$('edge-list'); list.replaceChildren();
   edges.forEach((e,i)=>{
-    const b=document.createElement('button');
-    b.type='button';
-    b.innerHTML=`<strong>${e.zh}</strong><small>${g.nodes[e.source].name} → ${g.nodes[e.target].name}${e.video_seconds||e.interval_start!==undefined?' · 视频线索':''}</small>`;
-    b.onclick=()=>selectEdge(e,i);
-    $('edge-list').appendChild(b);
+    const hv=Boolean(e.video_seconds?.length||e.interval_start!==undefined);
+    const b=document.createElement('button'); b.type='button'; b.className='edge-item';
+    b.innerHTML=`<div class="edge-item-top"><span>${e.zh}</span>${hv?'<span class="badge badge-teal">视频</span>':(e.type==='spatial'?'<span class="badge">空间</span>':'')}</div><div class="edge-item-sub">${g.nodes[e.source].name} → ${g.nodes[e.target].name} · ${e.distance_m.toFixed(2)} m</div>`;
+    b.onclick=()=>selectEdge(i); list.append(b);
   });
-  selectEdge(edges[0]||null,0);
+  selectEdge(0);
 }
-
 function renderTimeline(){
-  const d=$('events'), m=$('moment');
-  d.replaceChildren(); m.replaceChildren();
+  const d=$('events'), m=$('moment'); d.replaceChildren(); m.replaceChildren();
   (g.timeline||[]).forEach((a,idx)=>{
-    const b=document.createElement('button');
-    b.type='button';
-    b.textContent=`${a.start}s ${a.subject}`;
-    b.onclick=()=>{
-      [...d.children].forEach((el,i)=>el.className=i===idx?'on':'');
-      m.innerHTML=`<p class="note">${a.start}–${a.end} s · ${a.part} · ${a.action} · ${a.observed==='?'?'效果未确认':a.observed} · 手部检出 ${a.hand_frames}/${a.frames} 帧 · 亮度跨度 ${a.luma_range_p90_p10}</p><img src="./clips/${a.image}" loading="lazy" alt="${a.start}s 事件拼图">`;
-    };
-    d.appendChild(b);
+    const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=`${a.start}s ${a.subject}`;
+    b.onclick=()=>{[...d.children].forEach((c,i)=>c.classList.toggle('active',i===idx));m.innerHTML=`<p class="note">${a.start}–${a.end} s · ${a.part} · ${a.action} · ${a.observed==='?'?'效果未确认':a.observed} · 手部 ${a.hand_frames}/${a.frames} 帧</p><img src="./clips/${a.image}" loading="lazy">`;};
+    d.append(b);
   });
   if(d.firstChild) d.firstChild.click();
 }
-
+function renderChart(metric){
+  const titles={f1:'14 场景微平均 · 三元组 F1@10',r10:'14 场景微平均 · 三元组召回率 R@10',p10:'14 场景微平均 · 三元组精确率 P@10',n10:'14 场景微平均 · 节点召回率 R@10'};
+  $('chart-title').textContent=titles[metric];
+  const ms=[['V14','Astra V14（主实现）','is-best'],['V14matched','Astra V14（仅关联）','is-best'],['V14strict','Astra V14（严格定位）','is-best'],['V13','V13-E 视觉复核','is-v13'],['V12','V12 无目标集训练','is-v13'],['Normalized','V8 短语诊断',''],['FunFact','FunFact (Qwen3-VL-Plus)','is-fun'],['geofusion','V10 有监督融合',''],['Neural','V7 跨视角',''],['image','V10 二维投票',''],['V9','V9 开放发现',''],['Astra','V8 详细描述','']];
+  const items=ms.map(([k,l,c])=>{const t=S.totals[k+'14'];if(!t)return null;const v=metric==='f1'?(f1v(t.r10,t.p10)??0):(100*t[metric][0]/t[metric][1]);const fr=metric==='f1'?`${t.r10[0]}/${t.r10[1]}`:`${t[metric][0]}/${t[metric][1]}`;return {l,c,v,fr};}).filter(Boolean).sort((a,b)=>b.v-a.v);
+  $('chart-bars').innerHTML=items.map(it=>`<div class="bar-row ${it.c}"><div class="bar-name">${it.l}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(1.5,it.v).toFixed(2)}%"></div></div><div class="bar-val">${it.v.toFixed(2)}%<small>${it.fr}</small></div></div>`).join('');
+}
+function renderTables(cov){
+  const row=(l,t,hl)=>`<tr class="${hl?'hl':''}"><td>${l}</td>`+['n3','n10','r5','r10','p10'].map(k=>`<td title="${t[k]?t[k].join('/'):''}">${pct(t[k])}</td>`).join('')+`<td>${t.p10?f1v(t.r10,t.p10).toFixed(2)+'%':'—'}</td></tr>`;
+  const m14=[['V14','Astra V14（主实现）',1],['V14matched','Astra V14（仅关联）'],['V14strict','Astra V14（严格定位）'],['V13','V13-E'],['V13strict','V13-E strict'],['V13D','V13-D'],['V12','V12'],['geofusion','V10 有监督融合'],['image','V10 二维投票'],['V9','V9'],['Neural','V7'],['Astra','V8'],['Normalized','V8 短语诊断'],['FunFact','FunFact']];
+  $('bench14').innerHTML=`<table><thead><tr><th>方法</th><th>节点 R@3</th><th>节点 R@10</th><th>三元组 R@5</th><th>三元组 R@10</th><th>三元组 P@10</th><th>F1@10</th></tr></thead><tbody>${m14.filter(([k])=>S.totals[k+'14']).map(([k,l,h])=>row(l,S.totals[k+'14'],h)).join('')}</tbody></table>`;
+  const m7=[['V14','Astra V14（7 场景）',1],['V13','V13-E'],['V12','V12'],['FunFact','FunFact'],['OpenFunGraph','OpenFunGraph（本地日志）']];
+  $('bench7').innerHTML=`<table><thead><tr><th>方法</th><th>节点 R@3</th><th>节点 R@10</th><th>三元组 R@5</th><th>三元组 R@10</th><th>三元组 P@10</th><th>F1@10</th></tr></thead><tbody>${m7.filter(([k])=>S.totals[k+'7']).map(([k,l,h])=>row(l,S.totals[k+'7'],h)).join('')}</tbody></table>`;
+  const lines=cov.trim().split(/\r?\n/);
+  const map={scene:'场景',nodes:'节点',functional:'功能边',spatial:'空间边',frames:'视频帧',sampled:'抽样帧',hand_frames:'检出手帧',pose_ok:'有效位姿',events:'事件',candidates:'候选',stable:'稳定',moving:'运动',fitted:'拟合',accepted:'接受',edges_timed:'定时边',group_edges:'组级边'};
+  $('cov-table').innerHTML=`<table><thead><tr>${lines[0].split(',').map(h=>`<th>${map[h]||h}</th>`).join('')}</tr></thead><tbody>${lines.slice(1).map(l=>{const c=l.split(',');return `<tr class="${c[0]==='total'?'hl':''}">${c.map(v=>`<td>${v}</td>`).join('')}</tr>`;}).join('')}</tbody></table>`;
+}
 async function loadScene(){
   g=G[Number($('scene').value)];
   pts=new Int16Array(await (await fetch(`./clouds/${g.scene}.bin`)).arrayBuffer());
   reset(); updateEdges(); renderTimeline();
 }
-
-function renderBench(){
-  const row=(label,t,hl)=>`<tr class="${hl?'hl':''}"><td>${label}</td>`+['n3','n10','r5','r10','p10'].map(k=>`<td title="${t[k]?t[k].join('/'):''}">${pct(t[k])}</td>`).join('')+`<td>${t.p10?f1(t.r10,t.p10):'—'}</td></tr>`;
-  const m14=[['V14','Astra V14（主实现 · 视频补检）',1],['V14matched','Astra V14（仅关联）'],['V14strict','Astra V14（严格定位）'],['V13','V13-E 视觉复核'],['V13strict','V13-E 严格定位'],['V13D','V13-D 层次图'],['V12','V12 无目标集训练'],['geofusion','V10 有监督融合'],['image','V10 二维投票'],['V9','V9 开放发现'],['Neural','V7 跨视角'],['Astra','V8 详细描述'],['Normalized','V8 短语诊断'],['FunFact','FunFact (Qwen3-VL-Plus)']];
-  $('bench14').innerHTML=`<table><thead><tr><th>方法</th><th>节点 R@3</th><th>节点 R@10</th><th>三元组 R@5</th><th>三元组 R@10</th><th>三元组 P@10</th><th>三元组 F1@10</th></tr></thead><tbody>${m14.filter(([k])=>S.totals[k+'14']).map(([k,l,h])=>row(l,S.totals[k+'14'],h)).join('')}</tbody></table>`;
-  const m7=[['V14','Astra V14（7 场景）',1],['V13','V13-E（7 场景）'],['V12','V12（7 场景）'],['FunFact','FunFact（7 场景）'],['OpenFunGraph','OpenFunGraph（本地 7 场景日志）']];
-  $('bench7').innerHTML=`<table><thead><tr><th>方法</th><th>节点 R@3</th><th>节点 R@10</th><th>三元组 R@5</th><th>三元组 R@10</th><th>三元组 P@10</th><th>三元组 F1@10</th></tr></thead><tbody>${m7.filter(([k])=>S.totals[k+'7']).map(([k,l,h])=>row(l,S.totals[k+'7'],h)).join('')}</tbody></table>`;
-}
-
-function renderCov(txt){
-  const lines=txt.trim().split(/\r?\n/);
-  const map={scene:'场景',nodes:'节点',functional:'功能边',spatial:'空间边',frames:'视频帧',sampled:'抽样帧',hand_frames:'检出手帧',pose_ok:'有效位姿',events:'事件',candidates:'候选',stable:'稳定',moving:'运动',fitted:'拟合',accepted:'接受',edges_timed:'定时边',group_edges:'组级边'};
-  const head=lines[0].split(',').map(h=>`<th>${map[h]||h}</th>`).join('');
-  const body=lines.slice(1).map(l=>{const cols=l.split(',');return `<tr class="${cols[0]==='total'?'hl':''}">${cols.map(c=>`<td>${c}</td>`).join('')}</tr>`;}).join('');
-  $('cov-table').innerHTML=`<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
-}
-
 (async()=>{
-  const [gs,scores,cov]=await Promise.all([
-    fetch('./graphs.json').then(r=>r.json()),
-    fetch('./scores.json').then(r=>r.json()),
-    fetch('./coverage.csv').then(r=>r.text())
-  ]);
+  const [gs,scores,cov]=await Promise.all([fetch('./graphs.json').then(r=>r.json()),fetch('./scores.json').then(r=>r.json()),fetch('./coverage.csv').then(r=>r.text())]);
   G=gs; S=scores;
-  const totalNodes=G.reduce((s,x)=>s+Object.keys(x.nodes).length,0);
-  const totalFun=G.reduce((s,x)=>s+x.edges.filter(e=>e.type==='functional').length,0);
-  const totalSpa=G.reduce((s,x)=>s+x.edges.filter(e=>e.type==='spatial').length,0);
-  $('summary').textContent=`14 场景共 ${totalNodes} 个候选节点 · ${totalFun} 条功能边 · ${totalSpa} 条空间边 · 14 场景三元组 F1@10 = 51.00%（115/230）`;
+  const nN=G.reduce((s,x)=>s+Object.keys(x.nodes).length,0);
+  const nF=G.reduce((s,x)=>s+x.edges.filter(e=>e.type==='functional').length,0);
+  const nS=G.reduce((s,x)=>s+x.edges.filter(e=>e.type==='spatial').length,0);
+  $('summary').textContent=`14 场景共 ${nN} 个候选节点 · ${nF} 条功能边 · ${nS} 条空间边`;
   G.forEach((x,i)=>$('scene').add(new Option(x.scene,i)));
   $('scene').onchange=loadScene;
   $('next').onclick=()=>{$('scene').value=(Number($('scene').value)+1)%G.length;loadScene();};
-  $('mode').onchange=$('query').oninput=updateEdges;
+  $('mode-tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;mode=b.dataset.mode;[...$('mode-tabs').children].forEach(x=>x.classList.toggle('active',x===b));updateEdges();});
+  $('metric-tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-metric]');if(!b)return;[...$('metric-tabs').children].forEach(x=>x.classList.toggle('active',x===b));renderChart(b.dataset.metric);});
+  $('query').oninput=updateEdges;
   $('home').onclick=cv.ondblclick=reset;
   $('focus').onclick=()=>{if(!sel)return;at=g.nodes[sel.source].center.map((v,i)=>(v+g.nodes[sel.target].center[i])/2);zoom=1;scale=440/Math.max(0.8,sel.distance_m);draw();};
   $('show-cloud').onchange=$('show-links').onchange=draw;
@@ -362,7 +406,7 @@ function renderCov(txt){
   cv.onpointerdown=e=>cv.setPointerCapture(e.pointerId);
   cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId)){az+=e.movementX*0.01;el+=e.movementY*0.01;draw();}};
   cv.onwheel=e=>{e.preventDefault();zoom=Math.max(0.15,Math.min(12,zoom*Math.exp(-e.deltaY*0.001)));draw();};
-  renderBench(); renderCov(cov); await loadScene();
+  renderChart('f1'); renderTables(cov); await loadScene();
 })();
 </script>
 </body>
